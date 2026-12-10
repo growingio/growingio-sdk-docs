@@ -59,6 +59,31 @@ GrowingAnalytics.setLoginUserId('user', 'harmony')
 GrowingAnalytics.cleanLoginUserId()
 ```
 
+### 设置访问用户 ID（强制登录）
+
+`static identify(deviceId: string)`
+
+自 SDK 2.11.0 起支持。开启 `config.forceLogin = true` 后，在获取到访问用户 ID（如用户登录）时调用，用该 ID 作为设备 ID 并开始上报。
+
+- 每次以强制登录模式启动都需要调用一次。SDK 将待确认事件的访问用户 ID 批量写入数据库，再开始补发
+- 已确认的事件在重试和后续启动时使用本次写入的访问用户 ID
+- 每次启动只有首次有效调用生效；SDK 需已初始化，且仅在开启 [`forceLogin`](/docs/framework/harmonyos/Configuration#强制登录模式) 时有效
+- 访问用户 ID 会被持久化，之后的启动在调用 `identify` 前，`getDeviceId()` 返回上次设置的值
+- 与 `setLoginUserId` 设置的登录用户 ID（`userId`）相互独立：`setLoginUserId` 不会解除强制登录阻塞，`identify` 也不会修改登录用户 ID 或刷新会话
+- 未上报的事件超过 `dataValidityPeriod`（默认 7 天）会被清理，长期不调用 `identify` 会导致这部分数据丢失
+
+#### 参数说明
+
+| 参数       | 参数类型 | 说明                                                                           |
+| ---------- | -------- | ------------------------------------------------------------------------------ |
+| `deviceId` | `string` | 访问用户 ID，不能为空字符串；不去除首尾空白字符，超过 1000 字符会被截断（不拆分 emoji 等代理对字符） |
+
+#### 示例
+
+```typescript
+GrowingAnalytics.identify('visitor_001')
+```
+
 ### 设置用户的地理位置
 
 `static setLocation(latitude: number, longitude: number)`
@@ -219,7 +244,7 @@ GrowingAnalytics.setLoginUserAttributes({
 
 `static getDeviceId(): string`
 
-获取设备 id，又称为匿名用户 id，SDK 自动生成用来定义唯一设备
+获取设备 id，又称为匿名用户 id，SDK 自动生成用来定义唯一设备；调用过 `identify` 后返回访问用户 ID
 
 ```typescript
 let deviceId = GrowingAnalytics.getDeviceId()
@@ -270,6 +295,23 @@ GrowingAnalytics.setDynamicGeneralProps(() => {
 })
 // 清除动态通用属性
 GrowingAnalytics.setDynamicGeneralProps(() => ({}))
+```
+
+### 元素曝光
+
+`static trackViewImpression(componentId: string, eventName: string, attributes?: GrowingAttrType)`
+
+标记曝光元素，当组件满足曝光条件（可见面积占比、最小可见时长）时自动发送对应的自定义埋点事件，默认支持重复曝光（自 SDK 2.11.0 起支持，需开启无埋点采集）。
+
+`static stopTrackViewImpression(componentId: string)`
+
+移除组件上的全部曝光标记。
+
+完整集成步骤、组件 `.id()` 与 `onAppear` 调用规范及全局曝光条件配置请参考 [无埋点 - 元素曝光](/docs/framework/harmonyos/Autotrack#元素曝光)。
+
+```typescript
+GrowingAnalytics.trackViewImpression('goods_' + item.id, 'goodsImp', { 'goodsId': item.id })
+GrowingAnalytics.stopTrackViewImpression('goods_' + item.id)
 ```
 
 ### Hybrid 打通
@@ -348,6 +390,7 @@ GrowingAnalytics.startSubTracker(trackerId, config)
 | dataUploadInterval            | 是                   |
 | dataCollectionEnabled         | 是                   |
 | idMappingEnabled              | 是                   |
+| forceLogin                    | 否，以主实例为准     |
 | requestOptions.connectTimeout | 是                   |
 | requestOptions.transferTimeout| 是                   |
 | dataValidityPeriod            | 否，以主实例为准     |
