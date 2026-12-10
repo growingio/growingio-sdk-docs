@@ -3,9 +3,6 @@ sidebar_position: 1
 title: 如何集成
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 ### 步骤 1: 集成准备
 #### 获取 SDK 初始化参数：Account ID、DataSource ID、URL Scheme、ServerHost
 :::info
@@ -41,9 +38,6 @@ SDK 类型与平台的支持关系：
 
 1. 使用 Swift Package Manager 添加无埋点 SDK 到您的应用
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 在 Xcode 菜单栏点击 File -> Add Packages... 或选择工程 -> 对应 Project -> Package Dependencies -> 点击 ➕
 
 <ImageLoader path="img/ios/add_package_dependencies" />
@@ -66,26 +60,13 @@ https://github.com/growingio/growingio-sdk-ios-autotracker.git
 
 <ImageLoader path="img/ios/add_package_autotracker" />
 
-  </TabItem>
-</Tabs>
-
 2. 在您的 `ApplicationDelegate` 中导入
-
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
 
 ```swift
 import GrowingAutotracker
 ```
 
-  </TabItem>
-
-</Tabs>
-
 3. 将以下初始化代码添加到您的 `ApplicationDelegate` 的 `application(_:didFinishLaunchingWithOptions:)` 方法中。为使 App 合规，请参考[合规步骤](/knowledge/compliance/iosCompliance#合规步骤)
-
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
 
 ```swift
 // Config GrowingIO
@@ -99,10 +80,6 @@ config?.dataSourceId = "YourDatasourceId"
 config?.urlScheme = "YourURLScheme"
 Autotracker.start(config!, launchOptions: launchOptions)
 ```
-
-  </TabItem>
-
-</Tabs>
 
 4. 如果您使用的是 SwiftUI，则必须创建一个 `ApplicationDelegate`，并通过 `UIApplicationDelegateAdaptor` 或 `NSApplicationDelegateAdaptor` 将其附加到 `App` 结构体
 ```swift
@@ -126,9 +103,6 @@ struct Example_SwiftUIApp: App {
 
 1. 使用 Swift Package Manager 添加埋点 SDK 到您的应用
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 在 Xcode 菜单栏点击 File -> Add Packages... 或选择工程 -> 对应 Project -> Package Dependencies -> 点击 ➕
 
 <ImageLoader path="img/ios/add_package_dependencies" />
@@ -151,26 +125,13 @@ https://github.com/growingio/growingio-sdk-ios-autotracker.git
 
 <ImageLoader path="img/ios/add_package_tracker" />
 
-  </TabItem>
-</Tabs>
-
 2. 在您的 `ApplicationDelegate` 中导入
-
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
 
 ```swift
 import GrowingTracker
 ```
 
-  </TabItem>
-
-</Tabs>
-
 3. 将以下初始化代码添加到您的 `ApplicationDelegate` 的 `application(_:didFinishLaunchingWithOptions:)` 方法中。为使 App 合规，请参考[合规步骤](/knowledge/compliance/iosCompliance#合规步骤)
-
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
 
 ```swift
 // Config GrowingIO
@@ -184,10 +145,6 @@ config?.dataSourceId = "YourDatasourceId"
 config?.urlScheme = "YourURLScheme"
 Tracker.start(config!, launchOptions: launchOptions)
 ```
-
-  </TabItem>
-
-</Tabs>
 
 4. 如果您使用的是 SwiftUI，则必须创建一个 `ApplicationDelegate`，并通过 `UIApplicationDelegateAdaptor` 或 `NSApplicationDelegateAdaptor` 将其附加到 `App` 结构体
 ```swift
@@ -217,13 +174,7 @@ struct Example_SwiftUIApp: App {
 SDK 自 4.1.0 起，支持 App Extension 集成
 :::
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 添加 SDK 到对应的 Extension Target
-
-  </TabItem>
-</Tabs>
 
 2. 在您的 Extension 对应的 ViewController，导入 SDK，并在 `viewDidLoad` 方法中，初始化 SDK
 

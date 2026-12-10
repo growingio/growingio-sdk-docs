@@ -2,8 +2,6 @@
 sidebar_position: 7
 title: A/B测试模块
 ---
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 
 :::info
 **使用时注意模块版本需要与采集 SDK 版本保持一致**
@@ -17,9 +15,6 @@ import TabItem from '@theme/TabItem';
 :::
 
 --------
-
-<Tabs>
-  <TabItem value="swiftPM" label="Swift Package Manager集成" default>
 
 ### 模块集成
 
@@ -86,6 +81,3 @@ ABTesting.fetchExperiment("Put layerId here") { experiment in
     }
 }
 ```
-
-  </TabItem>
-</Tabs>

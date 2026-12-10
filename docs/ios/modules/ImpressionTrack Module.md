@@ -3,8 +3,6 @@ sidebar_position: 99
 sidebar_class_name: sidebar-hidden
 title: 旧版曝光模块（已废弃）
 ---
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 
 标记一个 View 并提供自定义事件名和属性，当此 View 对象可见时，发送 CUSTOM 事件
 
@@ -19,9 +17,6 @@ import TabItem from '@theme/TabItem';
 :::
 
 --------
-
-<Tabs>
-  <TabItem value="swiftPM" label="Swift Package Manager集成" default>
 
 ### 模块集成
 
@@ -66,6 +61,3 @@ view.trackImp("show", attributes: ["key": "value"])
 ```swift
 view.stopTrackImp()
 ```
-
-  </TabItem>
-</Tabs>

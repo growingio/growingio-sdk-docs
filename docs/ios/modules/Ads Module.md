@@ -3,9 +3,6 @@ sidebar_position: 5
 title: 广告模块
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 广告模块包括激活事件和深度链接 (DeepLink)，激活事件是当用户应用第一次打开时有且仅发一次的事件，深度链接是提供客户通过活动网页等形式提供 App 渠道的跳转和下载。 在深度链接技术场景中，可以直接唤起 App 并跳转至指定页面，同时根据条件判断用户跳转路径，当用户已经安装 App 时可以直接唤起 App，当用户未安装 App 时会引导用户下载 App。
 
 :::info
@@ -16,7 +13,6 @@ import TabItem from '@theme/TabItem';
 :::
 
 --------
-
 
 ### 深度链接配置
 
@@ -44,11 +40,7 @@ import TabItem from '@theme/TabItem';
    <ImageLoader path="img/ios/associated_domains" />
    <ImageLoader path="img/ios/associated_domains2" />
 
-
 5. 勾选**我已完成 Xcode 配置，允许 Universal Link 跳转**，点击保存
-
-<Tabs>
-  <TabItem value="swiftPM" label="Swift Package Manager集成" default>
 
 ### 模块集成
 
@@ -164,7 +156,3 @@ let caid = """
 - 延迟初始化情况下，直到 SDK 初始化且同意 SDK 数据采集 (`dataCollectionEnabled` 为 `true`) 后，SDK 才尝试通过该「CAID 获取闭包」获取 CAID。
 - 当超时 5 秒未调用 `didCompleteBlock`，则此前生成的 ACTIVATE 事件将使用上次获取到的通过内存缓存的 CAID(如果有)
 :::
-
-  </TabItem>
-</Tabs>
-

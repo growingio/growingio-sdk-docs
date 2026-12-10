@@ -2,8 +2,6 @@
 sidebar_position: 4
 title: 曝光采集模块
 ---
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 
 为视图标记一个事件名和属性，元素进入可视区域并满足曝光条件（可见面积比例、停留时长）时，自动发送对应的自定义事件（CUSTOM）。
 
@@ -18,9 +16,6 @@ import TabItem from '@theme/TabItem';
 :::
 
 --------
-
-<Tabs>
-  <TabItem value="swiftPM" label="Swift Package Manager集成" default>
 
 ### 模块集成
 
@@ -87,9 +82,6 @@ config?.viewImpressionEnabled = true
 // 曝光检测节流间隔，单位秒，默认 0.5
 config?.viewImpressionCheckInterval = 0.5
 ```
-
-  </TabItem>
-</Tabs>
 
 ## 配置说明
 

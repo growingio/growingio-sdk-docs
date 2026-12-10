@@ -3,9 +3,6 @@ sidebar_position: 1
 title: 如何集成
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 ## 集成 GioKit
 
 GioKit 代码已托管在 [Github](https://github.com/growingio/growingio-sdk-ios-toolskit) 上，欢迎 star, fork 一波。
@@ -15,9 +12,6 @@ GioKit 代码已托管在 [Github](https://github.com/growingio/growingio-sdk-io
 **iOS 10.0 及以上**<br/>
 **请在 [Apple SDK](/docs/ios/Introduce) 基础上使用 GioKit**
 :::
-
-<Tabs>
- <TabItem value="swiftPM" label="Swift Package Manager集成" default>
 
 1. 在 Xcode 菜单栏点击 File -> Add Packages... 或选择工程 -> 对应 Project -> Package Dependencies -> 点击 ➕
 
@@ -39,14 +33,7 @@ https://github.com/growingio/growingio-sdk-ios-toolskit.git
 
 5. 在 TARGETS -> Build Settings -> Other Linker Flags 中添加 -ObjC
 
-
-  </TabItem>
-</Tabs>
-
 ## 初始化
-
-<Tabs>
- <TabItem value="swiftPM" label="Swift Package Manager集成" default>
 
 在您的 `AppDelegate.swift` 导入 GrowingToolsKit
 
@@ -63,9 +50,6 @@ import GrowingToolsKit
     GrowingToolsKit.start()
 #endif
 ```
-
-  </TabItem>
-</Tabs>
 
 :::caution 注意
 

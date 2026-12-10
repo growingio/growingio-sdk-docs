@@ -7,9 +7,6 @@ Flutter SDK 插件时集成后，即可以使用SDK的埋点功能，若是需�
 
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 :::info
 
 * Flutter SDK 插件的更新日志，可参阅 [Release Notes](/docs/framework/flutter/index.md#版本记录)

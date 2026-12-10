@@ -2,8 +2,6 @@
 sidebar_position: 1
 title: H5混合模块
 ---
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 
 APP 内嵌 H5 页面如果也需要进行数据采集，H5 页面需要集成 Web JS SDK
 
@@ -18,9 +16,6 @@ APP 内嵌 H5 页面如果也需要进行数据采集，H5 页面需要集成 We
 :::
 
 --------
-
-<Tabs>
-  <TabItem value="swiftPM" label="Swift Package Manager集成" default>
 
 ### 模块集成
 
@@ -47,7 +42,6 @@ let hybrid = Hybrid.sharedInstance()
 hybrid.autoBridgeEnabled = false
 ```
 
-
 #### 2.单个 webView 启用 Hybrid 注入 (白名单模式)
 
 `enableBridge(_ webView: WKWebView)`<br/>
@@ -63,7 +57,6 @@ hybrid.autoBridgeEnabled = false
 let hybrid = Hybrid.sharedInstance()
 hybrid.enableBridge(webView)
 ```
-
 
 #### 3.单个 webView 关闭 Hybrid 注入 (黑名单模式)
 
@@ -81,7 +74,6 @@ let hybrid = Hybrid.sharedInstance()
 hybrid.disableBridge(webView)
 ```
 
-
 #### 4.查看 webView 是否可注入
 
 `isBridgeEnabled(_ webView: WKWebView)`<br/>
@@ -98,7 +90,6 @@ let hybrid = Hybrid.sharedInstance()
 let isBridgeEnabled = hybrid.isBridgeEnabled(webView)
 ```
 
-
 #### 5.重置 Hybrid 注入
 
 `resetBridgeSettings()`<br/>
@@ -110,9 +101,6 @@ let isBridgeEnabled = hybrid.isBridgeEnabled(webView)
 let hybrid = Hybrid.sharedInstance()
 hybrid.resetBridgeSettings()
 ```
-
-  </TabItem>
-</Tabs>
 
 --------
 

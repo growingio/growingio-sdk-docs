@@ -3,18 +3,12 @@ sidebar_position: 3
 title: 数据采集API
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 ### 1. 初始化是否成功
 
 `isInitializedSuccessfully()`<br/>
 返回是否初始化成功
 
 #### 示例
-
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
 
 ```swift
 // 无埋点
@@ -23,10 +17,6 @@ let success = Autotracker.isInitializedSuccessfully()
 // 埋点
 let success = Tracker.isInitializedSuccessfully()
 ```
-
-  </TabItem>
-
-</Tabs>
 
 ### 2. 数据采集开关
 
@@ -41,9 +31,6 @@ let success = Tracker.isInitializedSuccessfully()
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 // 无埋点
 Autotracker.setDataCollectionEnabled(true)
@@ -51,10 +38,6 @@ Autotracker.setDataCollectionEnabled(true)
 // 埋点
 Tracker.setDataCollectionEnabled(true)
 ```
-
-  </TabItem>
-
-</Tabs>
 
 ### 3. 设置登录用户 ID
 
@@ -79,9 +62,6 @@ Tracker.setDataCollectionEnabled(true)
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 // 无埋点
 Autotracker.setLoginUserId("123456")
@@ -92,19 +72,12 @@ Tracker.setLoginUserId("123456")
 Tracker.setLoginUserId("13111111111", userKey: "phone")
 ```
 
-  </TabItem>
-
-</Tabs>
-
 ### 4. 清除登录用户 ID
 
 `cleanLoginUserId()`<br/>
 当用户登出之后调用，清除已经设置的登录用户 ID。
 
 #### 示例
-
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
 
 ```swift
 // 无埋点
@@ -113,10 +86,6 @@ Autotracker.cleanLoginUserId()
 // 埋点
 Tracker.cleanLoginUserId()
 ```
-
-  </TabItem>
-
-</Tabs>
 
 ### 5. 设置用户的地理位置
 
@@ -132,9 +101,6 @@ Tracker.cleanLoginUserId()
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 // 无埋点
 Autotracker.setLocation(latitude: 39.9, longitude: 116.36)
@@ -143,19 +109,12 @@ Autotracker.setLocation(latitude: 39.9, longitude: 116.36)
 Tracker.setLocation(latitude: 39.9, longitude: 116.36)
 ```
 
-  </TabItem>
-
-</Tabs>
-
 ### 6. 清除用户的地理位置
 
 `cleanLocation()`<br/>
 清除用户当前的地理位置
 
 #### 示例
-
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
 
 ```swift
 // 无埋点
@@ -164,10 +123,6 @@ Autotracker.cleanLocation()
 // 埋点
 Tracker.cleanLocation()
 ```
-
-  </TabItem>
-
-</Tabs>
 
 ### 7. 事件 flush 上报
 
@@ -178,9 +133,6 @@ Tracker.cleanLocation()
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 // 无埋点
 Autotracker.flushEvents()
@@ -188,10 +140,6 @@ Autotracker.flushEvents()
 // 埋点
 Tracker.flushEvents()
 ```
-
-  </TabItem>
-
-</Tabs>
 
 ### 8. 设置埋点事件
 
@@ -208,9 +156,6 @@ Tracker.flushEvents()
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 // 无埋点
 Autotracker.track("eventName")
@@ -220,10 +165,6 @@ Autotracker.track("eventName", attributes: ["property": "value"])
 Tracker.track("eventName")
 Tracker.track("eventName", attributes: ["property": "value"])
 ```
-
-  </TabItem>
-
-</Tabs>
 
 :::info
 
@@ -276,9 +217,6 @@ Tracker.track("eventName", attributes: ["property": "value"])
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 // 无埋点
 let timerId = Autotracker.trackTimer("eventName")
@@ -302,10 +240,6 @@ if let timerId = timerId {
 }
 Tracker.clearTimers()
 ```
-
-  </TabItem>
-
-</Tabs>
 
 :::caution 注意
 endTimer 时发送 CUSTOM 事件上报数据：
@@ -332,9 +266,6 @@ event_duration 时间统计不会计算后台时间
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 // 无埋点
 Autotracker.setLoginUserAttributes(["property": "value"])
@@ -342,10 +273,6 @@ Autotracker.setLoginUserAttributes(["property": "value"])
 // 埋点
 Tracker.setLoginUserAttributes(["property": "value"])
 ```
-
-  </TabItem>
-
-</Tabs>
 
 :::info
 
@@ -360,9 +287,6 @@ Tracker.setLoginUserAttributes(["property": "value"])
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 // 无埋点
 let deviceId = Autotracker.deviceId()
@@ -370,10 +294,6 @@ let deviceId = Autotracker.deviceId()
 // 埋点
 let deviceId = Tracker.deviceId()
 ```
-
-  </TabItem>
-
-</Tabs>
 
 ### 12. 采集页面事件
 
@@ -390,17 +310,10 @@ let deviceId = Tracker.deviceId()
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 Autotracker.autotrackPage(self, alias: "viewController")
 Autotracker.autotrackPage(self, alias: "viewController", attributes: ["key": "value"])
 ```
-
-  </TabItem>
-
-</Tabs>
 
 ### 13. 手动标识页面标题
 
@@ -416,17 +329,10 @@ Autotracker.autotrackPage(self, alias: "viewController", attributes: ["key": "va
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 Autotracker.setPageTitle("customTitle", for: self)
 Autotracker.setPageTitle(nil, for: self)
 ```
-
-  </TabItem>
-
-</Tabs>
 
 ### 14. 忽略指定元素
 
@@ -443,19 +349,12 @@ UIView 分类声明的属性 (Objective-C 实现)，建议在 view 初始化之�
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 view.ignorePolicy = .`self`
 view.ignorePolicy = .children
 view.ignorePolicy = .all
 view.ignorePolicy = .none
 ```
-
-  </TabItem>
-
-</Tabs>
 
 ### 15. 忽略元素类型
 
@@ -470,16 +369,9 @@ view.ignorePolicy = .none
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 Autotracker.ignore(UIButton.self)
 ```
-
-  </TabItem>
-
-</Tabs>
 
 ### 16. 忽略元素类型组
 
@@ -494,16 +386,9 @@ Autotracker.ignore(UIButton.self)
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 Autotracker.ignore([UIButton.self, UISwitch.self])
 ```
-
-  </TabItem>
-
-</Tabs>
 
 ### 17.设置元素唯一 Tag
 
@@ -520,16 +405,9 @@ Autotracker.ignore([UIButton.self, UISwitch.self])
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 view.uniqueTag = "我是一个特别的view"
 ```
-
-  </TabItem>
-
-</Tabs>
 
 ### 18.设置元素采集内容
 
@@ -546,16 +424,9 @@ view.uniqueTag = "我是一个特别的view"
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 view.customContent = "content"
 ```
-
-  </TabItem>
-
-</Tabs>
 
 ### 19. 设置通用属性
 
@@ -580,9 +451,6 @@ view.customContent = "content"
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 // 无埋点
 Autotracker.setGeneralProps(["property": "value"])
@@ -602,10 +470,6 @@ Tracker.setDynamicGeneralProps {
 }
 Tracker.setDynamicGeneralProps(nil)
 ```
-
-  </TabItem>
-
-</Tabs>
 
 :::caution 注意
 定义的通用属性名需要在平台上进行事件属性的创建并设置为全局属性<br/>
