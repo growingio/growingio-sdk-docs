@@ -6,7 +6,7 @@ title: V2Adapter模块
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-V2Adapter 支持从 SaaS v2.x/CDP v1.x SDK 无缝升级到 iOS SDK 4.14.0，兼容 2.x APIs 调用；只需要修改初始化代码和集成 V2Adapter 即可按照新版测量协议发送数据
+V2Adapter 支持从 SaaS v2.x/CDP v1.x SDK 无缝升级，最高支持 iOS SDK 4.14.0，兼容 2.x APIs 调用；只需要修改初始化代码和集成 V2Adapter 即可按照新版测量协议发送数据
 
 - 支持 SaaS (v2.x) to New SaaS，CDP (v1.x) to OP (v3.x v4.x) (皆指 SDK 版本)
 - 仅支持 Cocoapods 集成
@@ -15,7 +15,7 @@ V2Adapter 支持从 SaaS v2.x/CDP v1.x SDK 无缝升级到 iOS SDK 4.14.0，兼�
 - 部分接口归类为 Unavailable，调用将报错，请参考数据采集API文档使用新接口或删除调用
 
 :::caution 版本限制
-本模块只能搭配 iOS SDK **4.14.0** 使用。请将采集 SDK 与 V2Adapter 均固定为 **4.14.0**，不要使用其他版本。
+本模块最高支持 iOS SDK **4.14.0**。采集 SDK 与 V2Adapter 的版本需保持一致，且均不得高于 **4.14.0**。
 :::
 
 :::info
@@ -29,18 +29,18 @@ V2Adapter 支持从 SaaS v2.x/CDP v1.x SDK 无缝升级到 iOS SDK 4.14.0，兼�
 <Tabs>
   <TabItem value="cocoapods" label="无埋点集成" default>
 
-1. 在您的 Podfile 文件中添加 4.14.0 版无埋点 SDK
+1. 在您的 Podfile 文件中添加 4.14.0 或更低版本的无埋点 SDK
 
 ```ruby
-pod 'GrowingAnalytics/Autotracker', '4.14.0'
+pod 'GrowingAnalytics/Autotracker', '<= 4.14.0'
 ```
 
 2. 移除老版本 SaaS/CDP SDK 集成，如使用 Cocoapods 集成，删除 Podfile 中对应行；如手动集成，移除对应 framework 文件
 3. 移除老版本 SaaS/CDP SDK 初始化代码，如 `[Growing startWithAccountId:...]`
-4. 继续在 Podfile 中添加 4.14.0 版 V2Adapter
+4. 继续在 Podfile 中添加 4.14.0 或更低版本的 V2Adapter
 
 ```ruby
-pod 'GrowingAnalytics/V2Adapter', '4.14.0'
+pod 'GrowingAnalytics/V2Adapter', '<= 4.14.0'
 ```
 
 打开终端，切换到项目目录，执行 `pod install`
@@ -48,18 +48,18 @@ pod 'GrowingAnalytics/V2Adapter', '4.14.0'
   </TabItem>
   <TabItem value="swiftPM" label="埋点集成">
 
-1. 在您的 Podfile 文件中添加 4.14.0 版埋点 SDK
+1. 在您的 Podfile 文件中添加 4.14.0 或更低版本的埋点 SDK
 
 ```ruby
-pod 'GrowingAnalytics/Tracker', '4.14.0'
+pod 'GrowingAnalytics/Tracker', '<= 4.14.0'
 ```
 
 2. 移除老版本 SaaS/CDP SDK 集成，如使用 Cocoapods 集成，删除 Podfile 中对应行；如手动集成，移除对应 framework 文件
 3. 移除老版本 SaaS/CDP SDK 初始化代码，如 `[Growing startWithAccountId:...]`
-4. 继续在 Podfile 中添加 4.14.0 版 V2AdapterTrackOnly
+4. 继续在 Podfile 中添加 4.14.0 或更低版本的 V2AdapterTrackOnly
 
 ```ruby
-pod 'GrowingAnalytics/V2AdapterTrackOnly', '4.14.0'
+pod 'GrowingAnalytics/V2AdapterTrackOnly', '<= 4.14.0'
 ```
 
 打开终端，切换到项目目录，执行 `pod install`
