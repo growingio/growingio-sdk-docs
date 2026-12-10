@@ -38,5 +38,9 @@ import TabItem from '@theme/TabItem';
 </TabItem>
 </Tabs>
 
+### 从 SaaS 升级至 New SaaS
+
+请参考 [V2Adapter 模块](/docs/ios/modules/V2Adapter%20Module)集成。该模块仅支持通过 CocoaPods 集成 iOS SDK 4.14.0。
+
 ----
 
