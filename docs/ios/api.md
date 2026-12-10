@@ -3,18 +3,12 @@ sidebar_position: 3
 title: 数据采集API
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 ### 1. 初始化是否成功
 
 `isInitializedSuccessfully()`<br/>
 返回是否初始化成功
 
 #### 示例
-
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
 
 ```swift
 // 无埋点
@@ -23,31 +17,6 @@ let success = Autotracker.isInitializedSuccessfully()
 // 埋点
 let success = Tracker.isInitializedSuccessfully()
 ```
-
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods(Swift)">
-
-```swift
-// 无埋点
-let success = GrowingAutotracker.isInitializedSuccessfully()
-
-// 埋点
-let success = GrowingTracker.isInitializedSuccessfully()
-```
-
-  </TabItem>
-  <TabItem value="cocoapods_oc" label="Cocoapods(Objective-C)">
-
-```objectivec
-// 无埋点
-BOOL success = [GrowingAutotracker isInitializedSuccessfully];
-
-// 埋点
-BOOL success = [GrowingTracker isInitializedSuccessfully];
-```
-
-  </TabItem>
-</Tabs>
 
 ### 2. 数据采集开关
 
@@ -62,9 +31,6 @@ BOOL success = [GrowingTracker isInitializedSuccessfully];
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 // 无埋点
 Autotracker.setDataCollectionEnabled(true)
@@ -72,31 +38,6 @@ Autotracker.setDataCollectionEnabled(true)
 // 埋点
 Tracker.setDataCollectionEnabled(true)
 ```
-
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods(Swift)">
-
-```swift
-// 无埋点
-GrowingAutotracker.sharedInstance().setDataCollectionEnabled(true)
-
-// 埋点
-GrowingTracker.sharedInstance().setDataCollectionEnabled(true)
-```
-
-  </TabItem>
-  <TabItem value="cocoapods_oc" label="Cocoapods(Objective-C)">
-
-```objectivec
-// 无埋点
-[[GrowingAutotracker sharedInstance] setDataCollectionEnabled:YES];
-
-// 埋点
-[[GrowingTracker sharedInstance] setDataCollectionEnabled:YES];
-```
-
-  </TabItem>
-</Tabs>
 
 ### 3. 设置登录用户 ID
 
@@ -121,9 +62,6 @@ GrowingTracker.sharedInstance().setDataCollectionEnabled(true)
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 // 无埋点
 Autotracker.setLoginUserId("123456")
@@ -134,44 +72,12 @@ Tracker.setLoginUserId("123456")
 Tracker.setLoginUserId("13111111111", userKey: "phone")
 ```
 
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods(Swift)">
-
-```swift
-// 无埋点
-GrowingAutotracker.sharedInstance().setLoginUserId("123456")
-GrowingAutotracker.sharedInstance().setLoginUserId("13111111111", userKey: "phone")
-
-// 埋点
-GrowingTracker.sharedInstance().setLoginUserId("123456")
-GrowingTracker.sharedInstance().setLoginUserId("13111111111", userKey: "phone")
-```
-
-  </TabItem>
-  <TabItem value="cocoapods_oc" label="Cocoapods(Objective-C)">
-
-```objectivec
-// 无埋点
-[[GrowingAutotracker sharedInstance] setLoginUserId:@"123456"];
-[[GrowingAutotracker sharedInstance] setLoginUserId:@"13111111111" userKey:@"phone"];
-
-// 埋点
-[[GrowingTracker sharedInstance] setLoginUserId:@"123456"];
-[[GrowingTracker sharedInstance] setLoginUserId:@"13111111111" userKey:@"phone"];
-```
-
-  </TabItem>
-</Tabs>
-
 ### 4. 清除登录用户 ID
 
 `cleanLoginUserId()`<br/>
 当用户登出之后调用，清除已经设置的登录用户 ID。
 
 #### 示例
-
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
 
 ```swift
 // 无埋点
@@ -180,31 +86,6 @@ Autotracker.cleanLoginUserId()
 // 埋点
 Tracker.cleanLoginUserId()
 ```
-
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods(Swift)">
-
-```swift
-// 无埋点
-GrowingAutotracker.sharedInstance().cleanLoginUserId()
-
-// 埋点
-GrowingTracker.sharedInstance().cleanLoginUserId()
-```
-
-  </TabItem>
-  <TabItem value="cocoapods_oc" label="Cocoapods(Objective-C)">
-
-```objectivec
-// 无埋点
-[[GrowingAutotracker sharedInstance] cleanLoginUserId];
-
-// 埋点
-[[GrowingTracker sharedInstance] cleanLoginUserId];
-```
-
-  </TabItem>
-</Tabs>
 
 ### 5. 设置用户的地理位置
 
@@ -220,9 +101,6 @@ GrowingTracker.sharedInstance().cleanLoginUserId()
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 // 无埋点
 Autotracker.setLocation(latitude: 39.9, longitude: 116.36)
@@ -231,40 +109,12 @@ Autotracker.setLocation(latitude: 39.9, longitude: 116.36)
 Tracker.setLocation(latitude: 39.9, longitude: 116.36)
 ```
 
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods(Swift)">
-
-```swift
-// 无埋点
-GrowingAutotracker.sharedInstance().setLocation(latitude: 39.9, longitude: 116.36)
-
-// 埋点
-GrowingTracker.sharedInstance().setLocation(latitude: 39.9, longitude: 116.36)
-```
-
-  </TabItem>
-  <TabItem value="cocoapods_oc" label="Cocoapods(Objective-C)">
-
-```objectivec
-// 无埋点
-[[GrowingAutotracker sharedInstance] setLocation:39.9 longitude:116.36];
-
-// 埋点
-[[GrowingTracker sharedInstance] setLocation:39.9 longitude:116.36];
-```
-
-  </TabItem>
-</Tabs>
-
 ### 6. 清除用户的地理位置
 
 `cleanLocation()`<br/>
 清除用户当前的地理位置
 
 #### 示例
-
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
 
 ```swift
 // 无埋点
@@ -273,31 +123,6 @@ Autotracker.cleanLocation()
 // 埋点
 Tracker.cleanLocation()
 ```
-
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods(Swift)">
-
-```swift
-// 无埋点
-GrowingAutotracker.sharedInstance().cleanLocation()
-
-// 埋点
-GrowingTracker.sharedInstance().cleanLocation()
-```
-
-  </TabItem>
-  <TabItem value="cocoapods_oc" label="Cocoapods(Objective-C)">
-
-```objectivec
-// 无埋点
-[[GrowingAutotracker sharedInstance] cleanLocation];
-
-// 埋点
-[[GrowingTracker sharedInstance] cleanLocation];
-```
-
-  </TabItem>
-</Tabs>
 
 ### 7. 事件 flush 上报
 
@@ -308,9 +133,6 @@ GrowingTracker.sharedInstance().cleanLocation()
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 // 无埋点
 Autotracker.flushEvents()
@@ -318,31 +140,6 @@ Autotracker.flushEvents()
 // 埋点
 Tracker.flushEvents()
 ```
-
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods(Swift)">
-
-```swift
-// 无埋点
-GrowingAutotracker.sharedInstance().flushEvents()
-
-// 埋点
-GrowingTracker.sharedInstance().flushEvents()
-```
-
-  </TabItem>
-  <TabItem value="cocoapods_oc" label="Cocoapods(Objective-C)">
-
-```objectivec
-// 无埋点
-[[GrowingAutotracker sharedInstance] flushEvents];
-
-// 埋点
-[[GrowingTracker sharedInstance] flushEvents];
-```
-
-  </TabItem>
-</Tabs>
 
 ### 8. 设置埋点事件
 
@@ -359,9 +156,6 @@ GrowingTracker.sharedInstance().flushEvents()
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 // 无埋点
 Autotracker.track("eventName")
@@ -371,35 +165,6 @@ Autotracker.track("eventName", attributes: ["property": "value"])
 Tracker.track("eventName")
 Tracker.track("eventName", attributes: ["property": "value"])
 ```
-
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods(Swift)">
-
-```swift
-// 无埋点
-GrowingAutotracker.sharedInstance().trackCustomEvent("eventName")
-GrowingAutotracker.sharedInstance().trackCustomEvent("eventName", withAttributes: ["property": "value"])
-
-// 埋点
-GrowingTracker.sharedInstance().trackCustomEvent("eventName")
-GrowingTracker.sharedInstance().trackCustomEvent("eventName", withAttributes: ["property": "value"])
-```
-
-  </TabItem>
-  <TabItem value="cocoapods_oc" label="Cocoapods(Objective-C)">
-
-```objectivec
-// 无埋点
-[[GrowingAutotracker sharedInstance] trackCustomEvent:@"eventName"];
-[[GrowingAutotracker sharedInstance] trackCustomEvent:@"eventName" withAttributes:@{@"property": @"value"}];
-
-// 埋点
-[[GrowingTracker sharedInstance] trackCustomEvent:@"eventName"];
-[[GrowingTracker sharedInstance] trackCustomEvent:@"eventName" withAttributes:@{@"property": @"value"}];
-```
-
-  </TabItem>
-</Tabs>
 
 :::info
 
@@ -452,9 +217,6 @@ GrowingTracker.sharedInstance().trackCustomEvent("eventName", withAttributes: ["
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 // 无埋点
 let timerId = Autotracker.trackTimer("eventName")
@@ -478,63 +240,6 @@ if let timerId = timerId {
 }
 Tracker.clearTimers()
 ```
-
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods(Swift)">
-
-```swift
-// 无埋点
-let timerId = GrowingAutotracker.sharedInstance().trackTimerStart("eventName")
-if let timerId = timerId {
-    GrowingAutotracker.sharedInstance().trackTimerPause(timerId)
-    GrowingAutotracker.sharedInstance().trackTimerResume(timerId)
-    GrowingAutotracker.sharedInstance().trackTimerEnd(timerId)
-    GrowingAutotracker.sharedInstance().trackTimerEnd(timerId, withAttributes: ["property": "value"])
-    GrowingAutotracker.sharedInstance().removeTimer(timerId)
-}
-GrowingAutotracker.sharedInstance().clearTrackTimer()
-
-// 埋点
-let timerId = GrowingTracker.sharedInstance().trackTimerStart("eventName")
-if let timerId = timerId {
-    GrowingTracker.sharedInstance().trackTimerPause(timerId)
-    GrowingTracker.sharedInstance().trackTimerResume(timerId)
-    GrowingTracker.sharedInstance().trackTimerEnd(timerId)
-    GrowingTracker.sharedInstance().trackTimerEnd(timerId, withAttributes: ["property": "value"])
-    GrowingTracker.sharedInstance().removeTimer(timerId)
-}
-GrowingTracker.sharedInstance().clearTrackTimer()
-```
-
-  </TabItem>
-  <TabItem value="cocoapods_oc" label="Cocoapods(Objective-C)">
-
-```objectivec
-// 无埋点
-NSString *timerId = [[GrowingAutotracker sharedInstance] trackTimerStart:@"eventName"];
-if (timerId) {
-    [[GrowingAutotracker sharedInstance] trackTimerPause:timerId];
-    [[GrowingAutotracker sharedInstance] trackTimerResume:timerId];
-    [[GrowingAutotracker sharedInstance] trackTimerEnd:timerId];
-    [[GrowingAutotracker sharedInstance] trackTimerEnd:timerId withAttributes:@{@"property" : @"value"}];
-    [[GrowingAutotracker sharedInstance] removeTimer:timerId];
-}
-[[GrowingAutotracker sharedInstance] clearTrackTimer];
-
-// 埋点
-NSString *timerId = [[GrowingTracker sharedInstance] trackTimerStart:@"eventName"];
-if (timerId) {
-    [[GrowingTracker sharedInstance] trackTimerPause:timerId];
-    [[GrowingTracker sharedInstance] trackTimerResume:timerId];
-    [[GrowingTracker sharedInstance] trackTimerEnd:timerId];
-    [[GrowingTracker sharedInstance] trackTimerEnd:timerId withAttributes:@{@"property" : @"value"}];
-    [[GrowingTracker sharedInstance] removeTimer:timerId];
-}
-[[GrowingTracker sharedInstance] clearTrackTimer];
-```
-
-  </TabItem>
-</Tabs>
 
 :::caution 注意
 endTimer 时发送 CUSTOM 事件上报数据：
@@ -561,9 +266,6 @@ event_duration 时间统计不会计算后台时间
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 // 无埋点
 Autotracker.setLoginUserAttributes(["property": "value"])
@@ -571,31 +273,6 @@ Autotracker.setLoginUserAttributes(["property": "value"])
 // 埋点
 Tracker.setLoginUserAttributes(["property": "value"])
 ```
-
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods(Swift)">
-
-```swift
-// 无埋点
-GrowingAutotracker.sharedInstance().setLoginUserAttributes(["property": "value"])
-
-// 埋点
-GrowingTracker.sharedInstance().setLoginUserAttributes(["property": "value"])
-```
-
-  </TabItem>
-  <TabItem value="cocoapods_oc" label="Cocoapods(Objective-C)">
-
-```objectivec
-// 无埋点
-[[GrowingAutotracker sharedInstance] setLoginUserAttributes:@{@"property" : @"value"}];
-
-// 埋点
-[[GrowingTracker sharedInstance] setLoginUserAttributes:@{@"property" : @"value"}];
-```
-
-  </TabItem>
-</Tabs>
 
 :::info
 
@@ -610,9 +287,6 @@ GrowingTracker.sharedInstance().setLoginUserAttributes(["property": "value"])
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 // 无埋点
 let deviceId = Autotracker.deviceId()
@@ -620,31 +294,6 @@ let deviceId = Autotracker.deviceId()
 // 埋点
 let deviceId = Tracker.deviceId()
 ```
-
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods(Swift)">
-
-```swift
-// 无埋点
-let deviceId = GrowingAutotracker.sharedInstance().getDeviceId()
-
-// 埋点
-let deviceId = GrowingTracker.sharedInstance().getDeviceId()
-```
-
-  </TabItem>
-  <TabItem value="cocoapods_oc" label="Cocoapods(Objective-C)">
-
-```objectivec
-// 无埋点
-NSString *deviceId = [[GrowingAutotracker sharedInstance] getDeviceId];
-
-// 埋点
-NSString *deviceId = [[GrowingTracker sharedInstance] getDeviceId];
-```
-
-  </TabItem>
-</Tabs>
 
 ### 12. 采集页面事件
 
@@ -661,32 +310,10 @@ NSString *deviceId = [[GrowingTracker sharedInstance] getDeviceId];
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 Autotracker.autotrackPage(self, alias: "viewController")
 Autotracker.autotrackPage(self, alias: "viewController", attributes: ["key": "value"])
 ```
-
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods(Swift)">
-
-```swift
-GrowingAutotracker.sharedInstance().autotrackPage(self, alias: "viewController")
-GrowingAutotracker.sharedInstance().autotrackPage(self, alias: "viewController", attributes: ["key": "value"])
-```
-
-  </TabItem>
-  <TabItem value="cocoapods_oc" label="Cocoapods(Objective-C)">
-
-```objectivec
-[[GrowingAutotracker sharedInstance] autotrackPage:self alias:@"viewController"];
-[[GrowingAutotracker sharedInstance] autotrackPage:self alias:@"viewController" attributes:@[@"key": @"value"]];
-```
-
-  </TabItem>
-</Tabs>
 
 ### 13. 手动标识页面标题
 
@@ -702,32 +329,10 @@ GrowingAutotracker.sharedInstance().autotrackPage(self, alias: "viewController",
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 Autotracker.setPageTitle("customTitle", for: self)
 Autotracker.setPageTitle(nil, for: self)
 ```
-
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods(Swift)">
-
-```swift
-GrowingAutotracker.sharedInstance().setPageTitle("customTitle", forPage: self)
-GrowingAutotracker.sharedInstance().setPageTitle(nil, forPage: self)
-```
-
-  </TabItem>
-  <TabItem value="cocoapods_oc" label="Cocoapods(Objective-C)">
-
-```objectivec
-[[GrowingAutotracker sharedInstance] setPageTitle:@"custom_title" forPage:self];
-[[GrowingAutotracker sharedInstance] setPageTitle:nil forPage:self];
-```
-
-  </TabItem>
-</Tabs>
 
 ### 14. 忽略指定元素
 
@@ -744,38 +349,12 @@ UIView 分类声明的属性 (Objective-C 实现)，建议在 view 初始化之�
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 view.ignorePolicy = .`self`
 view.ignorePolicy = .children
 view.ignorePolicy = .all
 view.ignorePolicy = .none
 ```
-
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods(Swift)">
-
-```swift
-view.growingViewIgnorePolicy = .`self`
-view.growingViewIgnorePolicy = .children
-view.growingViewIgnorePolicy = .all
-view.growingViewIgnorePolicy = .none
-```
-
-  </TabItem>
-  <TabItem value="cocoapods_oc" label="Cocoapods(Objective-C)">
-
-```objectivec
-view.growingViewIgnorePolicy = GrowingIgnoreSelf;
-view.growingViewIgnorePolicy = GrowingIgnoreChildren;
-view.growingViewIgnorePolicy = GrowingIgnoreAll;
-view.growingViewIgnorePolicy = GrowingIgnoreNone;
-```
-
-  </TabItem>
-</Tabs>
 
 ### 15. 忽略元素类型
 
@@ -790,29 +369,9 @@ view.growingViewIgnorePolicy = GrowingIgnoreNone;
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 Autotracker.ignore(UIButton.self)
 ```
-
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods(Swift)">
-
-```swift
-GrowingAutotracker.sharedInstance().ignoreViewClass(UIButton.self)
-```
-
-  </TabItem>
-  <TabItem value="cocoapods_oc" label="Cocoapods(Objective-C)">
-
-```objectivec
-[[GrowingAutotracker sharedInstance] ignoreViewClass:[UIButton class]];
-```
-
-  </TabItem>
-</Tabs>
 
 ### 16. 忽略元素类型组
 
@@ -827,29 +386,9 @@ GrowingAutotracker.sharedInstance().ignoreViewClass(UIButton.self)
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 Autotracker.ignore([UIButton.self, UISwitch.self])
 ```
-
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods(Swift)">
-
-```swift
-GrowingAutotracker.sharedInstance().ignoreViewClasses([UIButton.self, UISwitch.self])
-```
-
-  </TabItem>
-  <TabItem value="cocoapods_oc" label="Cocoapods(Objective-C)">
-
-```objectivec
-[[GrowingAutotracker sharedInstance] ignoreViewClasses:@[[UIButton class], [UISwitch class]]];
-```
-
-  </TabItem>
-</Tabs>
 
 ### 17.设置元素唯一 Tag
 
@@ -866,29 +405,9 @@ GrowingAutotracker.sharedInstance().ignoreViewClasses([UIButton.self, UISwitch.s
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 view.uniqueTag = "我是一个特别的view"
 ```
-
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods(Swift)">
-
-```swift
-view.growingUniqueTag = "我是一个特别的view"
-```
-
-  </TabItem>
-  <TabItem value="cocoapods_oc" label="Cocoapods(Objective-C)">
-
-```objectivec
-view.growingUniqueTag = @"我是一个特别的view";
-```
-
-  </TabItem>
-</Tabs>
 
 ### 18.设置元素采集内容
 
@@ -905,29 +424,9 @@ view.growingUniqueTag = @"我是一个特别的view";
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 view.customContent = "content"
 ```
-
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods(Swift)">
-
-```swift
-view.growingViewCustomContent = "content"
-```
-
-  </TabItem>
-  <TabItem value="cocoapods_oc" label="Cocoapods(Objective-C)">
-
-```objectivec
-view.growingViewCustomContent = @"content";
-```
-
-  </TabItem>
-</Tabs>
 
 ### 19. 设置通用属性
 
@@ -952,9 +451,6 @@ view.growingViewCustomContent = @"content";
 
 #### 示例
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 ```swift
 // 无埋点
 Autotracker.setGeneralProps(["property": "value"])
@@ -974,55 +470,6 @@ Tracker.setDynamicGeneralProps {
 }
 Tracker.setDynamicGeneralProps(nil)
 ```
-
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods(Swift)">
-
-```swift
-// 无埋点
-GrowingAutotracker.setGeneralProps(["property": "value"])
-GrowingAutotracker.removeGeneralProps(["key1", "key2"])
-GrowingAutotracker.clearGeneralProps()
-GrowingAutotracker.setDynamicGeneralProps {
-    ["key" : "value"]
-}
-GrowingAutotracker.setDynamicGeneralProps(nil)
-
-// 埋点
-GrowingTracker.setGeneralProps(["property": "value"])
-GrowingTracker.removeGeneralProps(["key1", "key2"])
-GrowingTracker.clearGeneralProps()
-GrowingTracker.setDynamicGeneralProps {
-    ["key" : "value"]
-}
-GrowingTracker.setDynamicGeneralProps(nil)
-```
-
-  </TabItem>
-  <TabItem value="cocoapods_oc" label="Cocoapods(Objective-C)">
-
-```objectivec
-// 无埋点
-[GrowingAutotracker setGeneralProps:@{@"property": @"value"}];
-[GrowingAutotracker removeGeneralProps:@[@"key1", @"key2"]];
-[GrowingAutotracker clearGeneralProps];
-[GrowingAutotracker setDynamicGeneralPropsGenerator:^NSDictionary<NSString *,id> * _Nonnull{
-    return @{@"key": @"value"};
-}];
-[GrowingAutotracker setDynamicGeneralPropsGenerator:nil];
-
-// 埋点
-[GrowingTracker setGeneralProps:@{@"property": @"value"}];
-[GrowingTracker removeGeneralProps:@[@"key1", @"key2"]];
-[GrowingTracker clearGeneralProps];
-[GrowingTracker setDynamicGeneralPropsGenerator:^NSDictionary<NSString *,id> * _Nonnull{
-    return @{@"key": @"value"};
-}];
-[GrowingTracker setDynamicGeneralPropsGenerator:nil];
-```
-
-  </TabItem>
-</Tabs>
 
 :::caution 注意
 定义的通用属性名需要在平台上进行事件属性的创建并设置为全局属性<br/>

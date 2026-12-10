@@ -3,9 +3,6 @@ sidebar_position: 1
 title: 如何集成
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 ### 步骤 1: 集成准备
 #### 获取 SDK 初始化参数：Account ID、DataSource ID、URL Scheme、ServerHost
 :::info
@@ -39,10 +36,7 @@ SDK 类型与平台的支持关系：
 
 ### 添加无埋点 SDK 到您的应用
 
-1. 使用 Swift Package Manager 或 Cocoapods 添加无埋点 SDK 到您的应用
-
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
+1. 使用 Swift Package Manager 添加无埋点 SDK 到您的应用
 
 在 Xcode 菜单栏点击 File -> Add Packages... 或选择工程 -> 对应 Project -> Package Dependencies -> 点击 ➕
 
@@ -66,51 +60,13 @@ https://github.com/growingio/growingio-sdk-ios-autotracker.git
 
 <ImageLoader path="img/ios/add_package_autotracker" />
 
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods">
-
-在您的 Podfile 文件中添加
-
-```ruby
-pod 'GrowingAnalytics/Autotracker', '~> 4.14.0'
-```
-
-打开终端，切换到项目目录
-执行 `pod install` 或 `pod update`
-
-  </TabItem>
-</Tabs>
-
 2. 在您的 `ApplicationDelegate` 中导入
-
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
 
 ```swift
 import GrowingAutotracker
 ```
 
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods(Swift)">
-
-```swift
-import GrowingAnalytics
-```
-
-  </TabItem>
-  <TabItem value="cocoapods_oc" label="Cocoapods(Objective-C)">
-
-```objectivec
-#import "GrowingAutotracker.h"
-```
-
-  </TabItem>
-</Tabs>
-
 3. 将以下初始化代码添加到您的 `ApplicationDelegate` 的 `application(_:didFinishLaunchingWithOptions:)` 方法中。为使 App 合规，请参考[合规步骤](/knowledge/compliance/iosCompliance#合规步骤)
-
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
 
 ```swift
 // Config GrowingIO
@@ -124,39 +80,6 @@ config?.dataSourceId = "YourDatasourceId"
 config?.urlScheme = "YourURLScheme"
 Autotracker.start(config!, launchOptions: launchOptions)
 ```
-
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods(Swift)">
-
-```swift
-// Config GrowingIO
-// YourAccountId eg: 0a1b4118dd954ec3bcc69da5138bdb96
-// YourServerHost eg: https://api.growingio.com 需要填写完整的url地址
-// YourDatasourceId eg: 11223344aabbcc
-// YourURLScheme eg: growing.123456789
-let config = GrowingAutotrackConfiguration(accountId: "YourAccountId")
-config?.dataCollectionServerHost = "YourServerHost"
-config?.dataSourceId = "YourDatasourceId"
-config?.urlScheme = "YourURLScheme"
-GrowingAutotracker.start(with: config!, launchOptions: launchOptions ?? [:])
-```
-  </TabItem>
-  <TabItem value="cocoapods_oc" label="Cocoapods(Objective-C)">
-
-```objectivec
-// Config GrowingIO
-// YourAccountId eg: 0a1b4118dd954ec3bcc69da5138bdb96
-// YourServerHost eg: https://api.growingio.com 需要填写完整的url地址
-// YourDatasourceId eg: 11223344aabbcc
-// YourURLScheme eg: growing.123456789
-GrowingAutotrackConfiguration *configuration = [GrowingAutotrackConfiguration configurationWithAccountId:@"YourAccountId"];
-configuration.dataCollectionServerHost = @"YourServerHost";
-configuration.dataSourceId = @"YourDatasourceId";
-configuration.urlScheme = @"YourURLScheme";
-[GrowingAutotracker startWithConfiguration:configuration launchOptions:launchOptions];
-```
-  </TabItem>
-</Tabs>
 
 4. 如果您使用的是 SwiftUI，则必须创建一个 `ApplicationDelegate`，并通过 `UIApplicationDelegateAdaptor` 或 `NSApplicationDelegateAdaptor` 将其附加到 `App` 结构体
 ```swift
@@ -178,10 +101,7 @@ struct Example_SwiftUIApp: App {
 埋点 SDK 只自动采集用户访问事件和 APP 关闭事件，其他事件均需要开发同学调用相应埋点 API 采集埋点事件。
 :::
 
-1. 使用 Swift Package Manager 或 Cocoapods 添加无埋点 SDK 到您的应用
-
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
+1. 使用 Swift Package Manager 添加埋点 SDK 到您的应用
 
 在 Xcode 菜单栏点击 File -> Add Packages... 或选择工程 -> 对应 Project -> Package Dependencies -> 点击 ➕
 
@@ -205,51 +125,13 @@ https://github.com/growingio/growingio-sdk-ios-autotracker.git
 
 <ImageLoader path="img/ios/add_package_tracker" />
 
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods">
-
-在您的 Podfile 文件中添加
-
-```ruby
-pod 'GrowingAnalytics/Tracker', '~> 4.14.0'
-```
-
-打开终端，切换到项目目录
-执行 `pod install` 或 `pod update`
-
-  </TabItem>
-</Tabs>
-
 2. 在您的 `ApplicationDelegate` 中导入
-
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
 
 ```swift
 import GrowingTracker
 ```
 
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods(Swift)">
-
-```swift
-import GrowingAnalytics
-```
-
-  </TabItem>
-  <TabItem value="cocoapods_oc" label="Cocoapods(Objective-C)">
-
-```objectivec
-#import "GrowingTracker.h"
-```
-
-  </TabItem>
-</Tabs>
-
 3. 将以下初始化代码添加到您的 `ApplicationDelegate` 的 `application(_:didFinishLaunchingWithOptions:)` 方法中。为使 App 合规，请参考[合规步骤](/knowledge/compliance/iosCompliance#合规步骤)
-
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
 
 ```swift
 // Config GrowingIO
@@ -263,40 +145,6 @@ config?.dataSourceId = "YourDatasourceId"
 config?.urlScheme = "YourURLScheme"
 Tracker.start(config!, launchOptions: launchOptions)
 ```
-
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods(Swift)">
-
-```swift
-// Config GrowingIO
-// YourAccountId eg: 0a1b4118dd954ec3bcc69da5138bdb96
-// YourServerHost eg: https://api.growingio.com 需要填写完整的url地址
-// YourDatasourceId eg: 11223344aabbcc
-// YourURLScheme eg: growing.123456789
-let config = GrowingTrackConfiguration(accountId: "YourAccountId")
-config?.dataCollectionServerHost = "YourServerHost"
-config?.dataSourceId = "YourDatasourceId"
-config?.urlScheme = "YourURLScheme"
-GrowingTracker.start(with: config!, launchOptions: launchOptions ?? [:])
-```
-
-  </TabItem>
-  <TabItem value="cocoapods_oc" label="Cocoapods(Objective-C)">
-
-```objectivec
-// Config GrowingIO
-// YourAccountId eg: 0a1b4118dd954ec3bcc69da5138bdb96
-// YourServerHost eg: https://api.growingio.com 需要填写完整的url地址
-// YourDatasourceId eg: 11223344aabbcc
-// YourURLScheme eg: growing.123456789
-GrowingTrackConfiguration *configuration = [GrowingTrackConfiguration configurationWithAccountId:@"YourAccountId"];
-configuration.dataCollectionServerHost = @"YourServerHost";
-configuration.dataSourceId = @"YourDatasourceId";
-configuration.urlScheme = @"YourURLScheme";
-[GrowingTracker startWithConfiguration:configuration launchOptions:launchOptions];
-```
-  </TabItem>
-</Tabs>
 
 4. 如果您使用的是 SwiftUI，则必须创建一个 `ApplicationDelegate`，并通过 `UIApplicationDelegateAdaptor` 或 `NSApplicationDelegateAdaptor` 将其附加到 `App` 结构体
 ```swift
@@ -326,24 +174,7 @@ struct Example_SwiftUIApp: App {
 SDK 自 4.1.0 起，支持 App Extension 集成
 :::
 
-<Tabs groupId="integration" queryString>
-  <TabItem value="spm" label="Swift Package Manager" default>
-
 添加 SDK 到对应的 Extension Target
-
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods">
-
-添加 SDK 到 Podfile 中对应的 Extension Target
-:::info
-如果 Containing App 集成了 SDK 的功能模块，且 Containing App 和 Extension 都通过动态 framework 方式集成 SDK，需要保证 Extension 也集成相同的功能模块，否则在链接时将报错
-:::
-
-打开终端，切换到项目目录
-执行 `pod install` 或 `pod update`
-
-  </TabItem>
-</Tabs>
 
 2. 在您的 Extension 对应的 ViewController，导入 SDK，并在 `viewDidLoad` 方法中，初始化 SDK
 

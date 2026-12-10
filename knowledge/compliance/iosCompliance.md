@@ -93,7 +93,7 @@ func userAcceptDataCollection() {
 ```
 
 :::caution 注意
-需要根据您的集成方式(Cocoapods/SwiftPM)，SDK类型(无埋点/埋点)，调整调用类名
+需要根据 SDK 类型(无埋点/埋点)，调整调用类名
 :::
 
 
@@ -113,7 +113,7 @@ Apple SDK 采集的用户行为数据支持设置发送间隔(最小可设置5�
 ## 其他说明
 
 ### 关于 Privacy manifest 隐私清单
-SDK 内置了 privacy manifest，采用 Cocoapods/Swift Package Manager 方式进行集成，即可自动导入到您生成的 App 产物中
+SDK 内置了 privacy manifest，采用 Swift Package Manager 方式进行集成，即可自动导入到您生成的 App 产物中
 
 ### 关于 GDPR
 为符合

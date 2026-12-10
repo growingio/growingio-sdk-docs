@@ -25,54 +25,22 @@ import TabItem from '@theme/TabItem';
 <Tabs>
 <TabItem value="无埋点集成" label="无埋点集成" default>
 
-**如果您通过 Cocoapods 集成**：
-
-将 Podfile 文件中的：
-```ruby
-pod 'GrowingAnalytics-cdp/Autotracker'
-```
-
-更改为：
-```ruby
-pod 'GrowingAnalytics/Autotracker', '~> 4.14.0'
-```
-
-**如果您通过 SwiftPM 集成**：
-
 * 集成时，Exact Version 选择 4.x 版本
 * 选择 library 时，**GrowingAutotracker_cdp** 改为选择 **GrowingAutotracker**；
 * 导入时，`import GrowingAutotracker_cdp` 改为 `import GrowingAutotracker`
 
-
 </TabItem><TabItem value="埋点集成" label="埋点集成">
-
-**如果您通过 Cocoapods 集成**：
-
-将 Podfile 文件中的：
-```ruby
-pod 'GrowingAnalytics-cdp/Tracker'
-```
-
-更改为：
-```ruby
-pod 'GrowingAnalytics/Tracker', '~> 4.14.0'
-```
-
-**如果您通过 SwiftPM 集成**：
 
 * 集成时，Exact Version 选择 4.x 版本
 * 选择 library 时，**GrowingTracker_cdp** 改为选择 **GrowingTracker**；
 * 导入时，`import GrowingTracker_cdp` 改为 `import GrowingTracker`
-
 
 </TabItem>
 </Tabs>
 
 ### 从 SaaS 升级至 New SaaS
 
-请参考 [V2Adapter 模块](/docs/ios/modules/V2Adapter%20Module)集成
-
-
+请参考 [V2Adapter 模块](/docs/ios/modules/V2Adapter%20Module)集成。该模块通过 CocoaPods 集成，最高支持 iOS SDK 4.14.0。
 
 ----
 

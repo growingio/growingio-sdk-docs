@@ -2,8 +2,6 @@
 sidebar_position: 4
 title: 曝光采集模块
 ---
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 
 为视图标记一个事件名和属性，元素进入可视区域并满足曝光条件（可见面积比例、停留时长）时，自动发送对应的自定义事件（CUSTOM）。
 
@@ -18,9 +16,6 @@ import TabItem from '@theme/TabItem';
 :::
 
 --------
-
-<Tabs>
-  <TabItem value="swiftPM" label="Swift Package Manager集成" default>
 
 ### 模块集成
 
@@ -88,83 +83,6 @@ config?.viewImpressionEnabled = true
 config?.viewImpressionCheckInterval = 0.5
 ```
 
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods集成">
-
-### 模块集成
-
-1. 在您的 Podfile 文件中添加
-
-```ruby
-pod 'GrowingAnalytics/ViewImpression'
-```
-
-打开终端，切换到项目目录，执行 `pod install` 或 `pod update`
-
-<br/>
-
-### 采集接口
-
-ViewImpression 模块中提供了如下 `UIView` 接口：
-
-#### 1.开启某元素的曝光采集
-
-`growingTrackViewImpression:`<br/>
-`growingTrackViewImpression:attributes:`<br/>
-标记曝光元素，在元素上屏前调用即可，SDK 负责检测元素可见性并触发事件<br/>
-事件类型为自定义事件 (CUSTOM)
-
-| 参数      | 参数类型    | 说明              |
-| --------- | ----------- | ----------------- |
-| `eventName` | `NSString` | 自定义事件名称 |
-| `attributes` | `NSDictionary<NSString *, id> *` | 事件发生时所伴随的属性信息（可选），属性值支持 NSString、NSNumber、NSDate、NSSet、NSArray；<br/>当事件属性关联有维度表时，属性值为对应的维度表模型ID(记录ID) |
-
-##### 示例
-
-列表场景直接在 `cellForRowAtIndexPath:` 中标记复用的 cell 或其子视图即可：
-
-```objectivec
-- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    GoodsCell *cell = [tableView dequeueReusableCellWithIdentifier:@"GoodsCell" forIndexPath:indexPath];
-    Goods *goods = self.goodsList[indexPath.row];
-    [cell bindGoods:goods];
-
-    [cell growingTrackViewImpression:@"goods_impression"
-                          attributes:@{@"goods_id": goods.goodsId, @"position": @(indexPath.row)}];
-    return cell;
-}
-```
-
-#### 2.停止某元素的曝光采集
-
-`growingStopTrackViewImpression`<br/>
-移除该视图上的全部曝光标记
-
-##### 示例
-
-```objectivec
-[view growingStopTrackViewImpression];
-```
-
-### 曝光配置
-
-在 SDK 初始化配置中设置，SDK 启动之后再修改不会生效：
-
-```objectivec
-#import "GrowingViewImpression.h"
-
-GrowingAutotrackConfiguration *configuration = [GrowingAutotrackConfiguration configurationWithAccountId:@"accountId"];
-// 元素可见面积达到 50% 且连续可见 1 秒后才算一次曝光
-configuration.viewImpressionConfig = [GrowingImpressionConfig configWithImpressionScale:0.5f stayDuration:1.0];
-// 曝光采集开关，默认 YES
-configuration.viewImpressionEnabled = YES;
-// 曝光检测节流间隔，单位秒，默认 0.5
-configuration.viewImpressionCheckInterval = 0.5;
-```
-
-  </TabItem>
-</Tabs>
-
 ## 配置说明
 
 | 配置项 | 参数类型 | 默认值 | 说明 |
@@ -196,7 +114,7 @@ configuration.viewImpressionCheckInterval = 0.5;
 
 ## 从 ImpressionTrack 迁移
 
-替换集成（CocoaPods 中 `GrowingAnalytics/ImpressionTrack` 改为 `GrowingAnalytics/ViewImpression`，SwiftPM 中 `GrowingModule_ImpressionTrack` 改为 `GrowingModule_ViewImpression`），并替换方法名，三者语义一一对应：
+将 SwiftPM 中的 `GrowingModule_ImpressionTrack` 替换为 `GrowingModule_ViewImpression`，并替换方法名，三者语义一一对应：
 
 | ImpressionTrack | ViewImpression |
 | :--- | :--- |
