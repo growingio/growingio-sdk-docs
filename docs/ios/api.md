@@ -87,7 +87,36 @@ Autotracker.cleanLoginUserId()
 Tracker.cleanLoginUserId()
 ```
 
-### 5. 设置用户的地理位置
+### 5. 设置访问用户 ID（强制登录）
+
+`identify(_ deviceId: String)`<br/>
+自 SDK 4.15.0 起支持。开启强制登录模式（`forceLogin = true`）后，在获取到访问用户 ID 时调用，使用该 ID 作为设备 ID（`deviceId`）并解除本次启动的事件上报阻塞。
+
+:::info
+
+* 仅在初始化 SDK 时设置 [`forceLogin = true`](/docs/ios/Configuration#19-forcelogin) 时生效；每次应用启动仅首次有效调用生效，后续调用将被忽略
+* 首次有效调用会将待确认事件的 `deviceId` 批量更新为传入的访问用户 ID，写入完成后开始补发；已确认的事件在重试和后续启动时继续使用该访问用户 ID
+* 与 `setLoginUserId` 设置的登录用户 ID（`userId`）相互独立：`setLoginUserId` 不会解除强制登录阻塞，`identify` 也不会修改 `userId` 或触发会话（Session）刷新
+
+:::
+
+#### 参数说明
+
+| 参数       | 参数类型 | 说明                                                                             |
+| :--------- | :------- | :------------------------------------------------------------------------------- |
+| `deviceId` | `String` | 访问用户 ID，不能为空字符串；不去除首尾空白字符，超过 1000 字符时按字符边界截断 |
+
+#### 示例
+
+```swift
+// 无埋点
+Autotracker.identify("visitor_001")
+
+// 埋点
+Tracker.identify("visitor_001")
+```
+
+### 6. 设置用户的地理位置
 
 `setLocation(latitude: Double, longitude: Double)`<br/>
 设置用户当前的地理位置，基于 WGS-84 坐标
@@ -109,7 +138,7 @@ Autotracker.setLocation(latitude: 39.9, longitude: 116.36)
 Tracker.setLocation(latitude: 39.9, longitude: 116.36)
 ```
 
-### 6. 清除用户的地理位置
+### 7. 清除用户的地理位置
 
 `cleanLocation()`<br/>
 清除用户当前的地理位置
@@ -124,7 +153,7 @@ Autotracker.cleanLocation()
 Tracker.cleanLocation()
 ```
 
-### 7. 事件 flush 上报
+### 8. 事件 flush 上报
 
 `flushEvents()`<br/>
 在每次调用 trackCustomEvent()、setLoginUserId() 等方法时，SDK 都会先将埋点事件保存在数据库中，并默认在15秒时间内判断是否向服务器上传数据：
@@ -141,7 +170,7 @@ Autotracker.flushEvents()
 Tracker.flushEvents()
 ```
 
-### 8. 设置埋点事件
+### 9. 设置埋点事件
 
 `Autotracker.track(_ eventName: String, attributes: [String: Any]?)`<br/>
 发送一个埋点事件；注意：在添加发送的埋点事件代码之前，需在 CDP 平台事件管理界面创建埋点事件以及关联事件属性；<br/>
@@ -182,7 +211,7 @@ Tracker.track("eventName", attributes: ["property": "value"])
 
 :::
 
-### 9. 事件计时器
+### 10. 事件计时器
 
 `trackTimer(_ eventName: String)`<br/>
 初始化一个事件计时器，参数为计时事件的事件名称，返回值为该事件计时器唯一标识
@@ -253,7 +282,7 @@ event_duration 时间统计不会计算后台时间
 * eventName 对应的埋点事件需要在平台中**绑定**标识符为 event_duration， 且类型为小数的事件属性
 :::
 
-### 10. 设置登录用户属性
+### 11. 设置登录用户属性
 
 `setLoginUserAttributes(_ attributes: [String: Any])`<br/>
 以登录用户的身份定义登录用户属性，用于用户信息相关分析。
@@ -280,10 +309,10 @@ Tracker.setLoginUserAttributes(["property": "value"])
 
 :::
 
-### 11. 获取设备 ID
+### 12. 获取设备 ID
 
 `deviceId()`<br/>
-获取设备 id，又称为匿名用户 id，SDK 自动生成用来定义唯一设备。
+获取设备 id，又称为匿名用户 id，默认由 SDK 自动生成用来定义唯一设备；调用过 `identify` 设置访问用户 ID 后，返回该访问用户 ID。
 
 #### 示例
 
@@ -295,7 +324,7 @@ let deviceId = Autotracker.deviceId()
 let deviceId = Tracker.deviceId()
 ```
 
-### 12. 采集页面事件
+### 13. 采集页面事件
 
 `autotrackPage(_ viewController: UIViewController, alias: String, attributes: [String: Any]?)`<br/>
 采集页面事件，需要在 viewDidAppear 执行之前调用
@@ -315,7 +344,7 @@ Autotracker.autotrackPage(self, alias: "viewController")
 Autotracker.autotrackPage(self, alias: "viewController", attributes: ["key": "value"])
 ```
 
-### 13. 手动标识页面标题
+### 14. 手动标识页面标题
 
 `setPageTitle(_ title: String?, for page: UIViewController)`<br/>
 手动标识页面标题，需要在 viewDidAppear 执行之前调用；设置 nil 时，使用原标题
@@ -334,7 +363,7 @@ Autotracker.setPageTitle("customTitle", for: self)
 Autotracker.setPageTitle(nil, for: self)
 ```
 
-### 14. 忽略指定元素
+### 15. 忽略指定元素
 
 `ignorePolicy`<br/>
 被设置忽略的元素，不再触发点击、曝光等任何事件，被忽略的 WebView 也不会采集 Hybrid 的事件。
@@ -356,7 +385,7 @@ view.ignorePolicy = .all
 view.ignorePolicy = .none
 ```
 
-### 15. 忽略元素类型
+### 16. 忽略元素类型
 
 `ignore(_ clazz: AnyClass)`<br/>
 配置忽略对应可点击元素的追踪
@@ -373,7 +402,7 @@ view.ignorePolicy = .none
 Autotracker.ignore(UIButton.self)
 ```
 
-### 16. 忽略元素类型组
+### 17. 忽略元素类型组
 
 `ignore(_ classes: [AnyClass])`<br/>
 配置忽略数组内对应可点击元素的追踪
@@ -390,7 +419,7 @@ Autotracker.ignore(UIButton.self)
 Autotracker.ignore([UIButton.self, UISwitch.self])
 ```
 
-### 17.设置元素唯一 Tag
+### 18.设置元素唯一 Tag
 
 `uniqueTag`<br/>
 给元素设置唯一的 Tag，方便点击等事件确定唯一的 View，一般用于动态布局的场景
@@ -409,7 +438,7 @@ Autotracker.ignore([UIButton.self, UISwitch.self])
 view.uniqueTag = "我是一个特别的view"
 ```
 
-### 18.设置元素采集内容
+### 19.设置元素采集内容
 
 `customContent`<br/>
 给元素设置自定义的采集内容，比如图片元素
@@ -428,7 +457,7 @@ view.uniqueTag = "我是一个特别的view"
 view.customContent = "content"
 ```
 
-### 19. 设置通用属性
+### 20. 设置通用属性
 
 `setGeneralProps(_ props: [String: Any])`<br/>
 设置通用属性

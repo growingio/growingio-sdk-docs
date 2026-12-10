@@ -112,13 +112,15 @@ hybrid.resetBridgeSettings()
 
 **2. 打通成功效果**
 当触发了打通规则，实现打通设置后，H5 内嵌页采集的数据经 APP 中 GIO SDK 发送数据。以下字段变化如下：<br/>
-deviceId: 使用原生 App 的d eviceId<br/>
+deviceId: 使用原生 App 的 deviceId（开启强制登录模式并调用 `identify` 后为原生设置的访问用户 ID）<br/>
 sessionId: 使用原生 App 的 sessionId<br/>
 userId: 使用原生 App 的 userId<br/>
 userKey: 使用原生 App 的 userKey<br/>
 dataSourceId: 使用原生 App 的 dataSourceId<br/>
 platform: 使用原生 App 的 platform<br/>
 domain: 使用 H5 页面的域名<br/>
+
+自 4.15.0 起，开启强制登录模式（`forceLogin = true`）且原生尚未调用 `identify` 期间，打通的内嵌 H5 事件同样暂缓上报并在确认后统一使用原生访问用户 ID，同时通知 Web JS SDK 跳过分流请求。<br/>
 
 用户行为与采集数据描述：用户点击 APP 内嵌 H5 页面，由 APP 原生页面进入 H5 页面，H5 页面集成的采集 SDK 会把采集的数据转发给 APP 集成的 SDK，再进行上报；H5 页面的行为数据中的以上用户信息字段会用 APP SDK 采集的用户信息，实现 H5 页面用户与 APP 用户信息关联。
 :::

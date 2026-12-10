@@ -3,6 +3,18 @@ title: 版本记录
 sidebar_position: 0
 ---
 
+## [2.11.0](https://github.com/growingio/growingio-sdk-harmonyos/tree/2.11.0) (2026-12-10)
+
+### Features 功能
+
+* feat: 支持元素曝光采集（需要开启无埋点采集）
+* feat: 自定义事件支持携带页面路径与页面来源属性
+* feat: 支持强制登录模式
+
+### Bug Fixes 修复
+
+* fix: 修复冷启动时历史缓存事件重复上报的问题
+
 ## [2.10.0](https://github.com/growingio/growingio-sdk-harmonyos/tree/2.10.0) (2026-11-12)
 
 ### Features 功能

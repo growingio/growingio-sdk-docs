@@ -28,6 +28,8 @@ title: 初始化配置
 | `autotrackAllPages` | `Bool` | 否 | `false` | 是否开启页面自动采集 | <font color='red'>无埋点独有</font> | >=4.2.0 |
 | `dataValidityPeriod`         | `NSUInteger`     | 否      | `7`     | 本地未上报的事件数据有效时长，单位天 | - | >=4.3.0 |
 | `customEventWithPath`         | `Bool`     | 否      | `false`     | 自定义埋点事件是否自动关联上一个页面 | - | >=4.4.0 |
+| `customEventWithReferralPath` | `Bool`     | 否      | `false`     | 自定义埋点事件是否自动携带来源页面 | - | >=4.15.0 |
+| `forceLogin`                  | `Bool`     | 否      | `false`     | 是否开启强制登录模式 | - | >=4.15.0 |
 
 ### 详细说明
 
@@ -101,3 +103,29 @@ title: 初始化配置
 #### 17. **customEventWithPath**
 
 设置为 true 时，自定义埋点事件将通过 path 字段，自动关联到埋点事件所在页面浏览事件上，默认为 false
+
+#### 18. **customEventWithReferralPath**
+
+设置为 true 时，自定义埋点事件（集成无埋点 SDK 时，包括原生与 Flutter 自定义事件）将通过 `referralPage` 字段自动携带最近一次页面浏览事件的来源页面，默认为 false。此外，自 4.15.0 起，H5 内嵌页通过 Hybrid 打通上报的自定义事件在存在非空来源页面时也会携带 `referralPage`。
+
+#### 19. **forceLogin**
+
+默认情况下，SDK 会自动生成访问用户 ID（`deviceId`）来标识访问用户。当业务需要使用自有或登录后获取的稳定标识作为访问用户 ID 时，可在初始化配置中设置 `forceLogin = true` 开启强制登录模式：
+
+```swift
+let config = AutotrackConfig(accountId: "YourAccountId")
+config?.dataCollectionServerHost = "YourServerHost"
+config?.dataSourceId = "YourDatasourceId"
+config?.urlScheme = "YourURLScheme"
+config?.forceLogin = true
+Autotracker.start(config!, launchOptions: launchOptions)
+
+// 获取到访问用户 ID 后调用，解除上报阻塞
+Autotracker.identify("visitor_001")
+```
+
+开启强制登录模式后：
+- 事件照常采集入库，但在本次启动调用 [`identify`](/docs/ios/api#5-设置访问用户-id强制登录) 设置有效的访问用户 ID 前暂停上报
+- 首次有效调用 `identify` 后，SDK 会将待确认事件的 `deviceId` 统一更新为该访问用户 ID 并开始补发；后续新生成的事件直接使用该访问用户 ID
+- 访问用户 ID 会持久化保存，后续启动在调用 `identify` 前，`deviceId()` 返回上次设置的值；但上报解锁状态不跨启动保留，每次以强制登录模式启动应用均需调用一次 `identify`
+- 未上报的事件超过 `dataValidityPeriod`（默认 7 天）会被清理，请在获取到访问用户 ID 后及时调用 `identify`
