@@ -41,17 +41,6 @@ https://github.com/growingio/growingio-sdk-ios-toolskit.git
 
 
   </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods集成">
-
-在您的 Podfile 文件中添加
-
-```ruby
-pod 'GrowingToolsKit', :configurations => ['Debug']
-```
-打开终端，切换到项目目录
-执行 `pod install` 或 `pod update`
-
-  </TabItem>
 </Tabs>
 
 ## 初始化
@@ -72,25 +61,6 @@ import GrowingToolsKit
 ```swift
 #if DEBUG
     GrowingToolsKit.start()
-#endif
-```
-
-  </TabItem>
-  <TabItem value="cocoapods" label="Cocoapods集成">
-
-在您的 `AppDelegate.m` 导入 GrowingToolsKit
-
-```objectivec
-#ifdef DEBUG
-#import <GrowingToolsKit/GrowingToolsKit.h>
-#endif
-```
-
-并将以下代码加在您的 `AppDelegate` 的 `application:didFinishLaunchingWithOptions:` 方法中
-
-```objectivec
-#ifdef DEBUG
-    [GrowingToolsKit start];
 #endif
 ```
 

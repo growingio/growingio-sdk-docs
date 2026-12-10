@@ -3,6 +3,17 @@ title: 版本记录
 sidebar_position: 0
 ---
 
+## [4.15.0](https://github.com/growingio/growingio-sdk-ios-autotracker/compare/4.14.0...4.15.0) (2026-12-10)
+
+### Features
+
+* 新增强制登录模式（`forceLogin` 配置与 `identify:` 接口），开启后在首次有效标识访问用户 ID 前暂缓事件上报并在确认后统一替换 `deviceId` ([#380](https://github.com/growingio/growingio-sdk-ios-autotracker/issues/380))
+* 新增 `customEventWithReferralPath` 配置，支持自定义事件（含 Hybrid 自定义事件）携带来源页面 `referralPage` ([#381](https://github.com/growingio/growingio-sdk-ios-autotracker/issues/381))
+
+### Bug Fixes
+
+* 适配 iOS 27，改用 `UIWindowScene` 获取界面方向以替换废弃的状态栏方向接口 ([#382](https://github.com/growingio/growingio-sdk-ios-autotracker/issues/382))
+
 ## [4.14.0](https://github.com/growingio/growingio-sdk-ios-autotracker/compare/4.13.0...4.14.0) (2026-10-29)
 
 
