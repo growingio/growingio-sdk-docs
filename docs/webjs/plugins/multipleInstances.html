@@ -5,8 +5,8 @@
 <meta name="generator" content="Docusaurus v3.1.1">
 <title data-rh="true">多实例 | 一站式数据增长引擎</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://growingio.github.io/growingio-sdk-docs/docs/webjs/plugins/multipleInstances"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="多实例 | 一站式数据增长引擎"><meta data-rh="true" name="description" content="简介（gioMultipleInstances）"><meta data-rh="true" property="og:description" content="简介（gioMultipleInstances）"><link data-rh="true" rel="icon" href="/growingio-sdk-docs/img/favicon.png"><link data-rh="true" rel="canonical" href="https://growingio.github.io/growingio-sdk-docs/docs/webjs/plugins/multipleInstances"><link data-rh="true" rel="alternate" href="https://growingio.github.io/growingio-sdk-docs/docs/webjs/plugins/multipleInstances" hreflang="en"><link data-rh="true" rel="alternate" href="https://growingio.github.io/growingio-sdk-docs/docs/webjs/plugins/multipleInstances" hreflang="x-default"><link rel="alternate" type="application/rss+xml" href="/growingio-sdk-docs/blog/rss.xml" title="一站式数据增长引擎 RSS Feed">
 <link rel="alternate" type="application/atom+xml" href="/growingio-sdk-docs/blog/atom.xml" title="一站式数据增长引擎 Atom Feed"><link rel="stylesheet" href="/growingio-sdk-docs/assets/css/styles.db01633a.css">
-<script src="/growingio-sdk-docs/assets/js/runtime~main.46125169.js" defer="defer"></script>
-<script src="/growingio-sdk-docs/assets/js/main.e31e8e3d.js" defer="defer"></script>
+<script src="/growingio-sdk-docs/assets/js/runtime~main.77919eaf.js" defer="defer"></script>
+<script src="/growingio-sdk-docs/assets/js/main.383793f3.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <script>!function(){function t(t){document.documentElement.setAttribute("data-theme",t)}var e=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return localStorage.getItem("theme")}catch(t){}}();t(null!==e?e:"light")}(),function(){try{const a=new URLSearchParams(window.location.search).entries();for(var[t,e]of a)if(t.startsWith("docusaurus-data-")){var n=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(n,e)}}catch(t){}}(),document.documentElement.setAttribute("data-announcement-bar-initially-dismissed",function(){try{return"true"===localStorage.getItem("docusaurus.announcement.dismiss")}catch(t){}return!1}())</script>
@@ -47,8 +47,8 @@
 <p>需要注意的是，复制发送埋点时，只会完全复制事件名和事件属性，通用字段例如session、userId等，还是指定实例自身的值。并且<strong>不会带上</strong>指定实例的埋点通用属性。</p>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="多实例规则">多实例规则<a href="#多实例规则" class="hash-link" aria-label="Direct link to 多实例规则" title="Direct link to 多实例规则">​</a></h2>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="1初始化配置项">1、初始化配置项<a href="#1初始化配置项" class="hash-link" aria-label="Direct link to 1、初始化配置项" title="Direct link to 1、初始化配置项">​</a></h3>
-<p><code>cookieDomain</code>、<code>debug</code>、<code>forceLogin</code>、<code>hashtag</code>、<code>originalSource</code>、<code>performance</code> 和 <code>storageType</code> 配置项<strong>仅主实例设值生效</strong>，即子实例的表现与主实例相同。因此您无法为子实例单独设置这些配置项</p>
-<p>除了以上几个初始化配置项子实例无法使用以外，其他初始化配置项均可单独为子实例进行配置。</p>
+<p><code>cookieDomain</code>、<code>debug</code>、<code>forceLogin</code>、<code>hashtag</code>、<code>impressionScale</code>、<code>impressionTracking</code>、<code>originalSource</code>、<code>performance</code> 和 <code>storageType</code> 配置项<strong>仅主实例设值生效</strong>，即子实例的表现与主实例相同。因此您无法为子实例单独设置这些配置项</p>
+<p>除了以上几个初始化配置项子实例 无法使用以外，其他初始化配置项均可单独为子实例进行配置。</p>
 <p>使用多实例能力时，建议设置 <code>storageType</code> 为localstorage，避免因字段过多过长导致cookie超限。</p>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="2设备id匿名用户id">2、设备id（匿名用户Id）<a href="#2设备id匿名用户id" class="hash-link" aria-label="Direct link to 2、设备id（匿名用户Id）" title="Direct link to 2、设备id（匿名用户Id）">​</a></h3>
 <p>主实例与子实例共享同一个 <code>deviceId</code>。因此，<code>forceLogin</code> 配置项<strong>仅主实例设值生效</strong>，当且仅当主实例调用 <code>identify</code> 后，所有实例才会开始发数。</p>
@@ -58,7 +58,7 @@
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="4api调用">4、api调用<a href="#4api调用" class="hash-link" aria-label="Direct link to 4、api调用" title="Direct link to 4、api调用">​</a></h3>
 <p><code>getPlugins</code>、<code>getDeviceId</code>、<code>updateImpression</code> 这3个api无需（无法）指定实例，因为他们是全局api。其他未列出的api都可以指定实例进行调用。</p>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="5sdk插件相关">5、SDK插件相关<a href="#5sdk插件相关" class="hash-link" aria-label="Direct link to 5、SDK插件相关" title="Direct link to 5、SDK插件相关">​</a></h3>
-<p><strong>（1）</strong> 正常web站点中的无埋点事件<strong>仅主实例</strong>会上报，其他子实例不会上报（无论是否开启无埋点），您使用Web圈选时，请对主实例进行圈选操作。</p>
+<p><strong>（1）</strong> 正常web站点中的无埋点事件<strong>仅主实例</strong>会上报，其他子实例不会上报（无论是否开启无埋点），您使 用Web圈选时，请对主实例进行圈选操作。</p>
 <p><strong>（2）</strong> 同时使用小程序内嵌页打通或App内嵌页打通时，<strong>主实例和打通的实例</strong>都会上报无埋点事件。</p>
 <p><strong>（3）</strong> 所有实例在配置项正确的情况下，均可以作为小程序和移动端打通的实例。多个实例配置值一致时，先初始化完成的实例打通。换言之，只有一个实例可以与配置对应的小程序或移动端打通。</p>
 <p><strong>（4）</strong> 与小程序打通时，如果打通的是后初始化完成的子实例，则可能会造成主实例前后事件deviceId不一致的问题（因为实例共享deviceId，与小程序打通后会修改为小程序的deviceId）。可以通过控制初始化顺序（先初始化打通的实例）或 先初始化不打通的主实例开启forceLogin，等后初始化完成的子实例打通后调用 identify 设为小程序的deviceId 即可解决。</p>
