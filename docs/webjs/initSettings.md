@@ -21,7 +21,8 @@ title: 初始化配置
 | `idMapping`       | `boolean`               | `false`                      | 是否开启多用户身份上报                      |
 | `hashtag`         | `boolean`               | `false`                      | 是否开启hash解析                            |
 | `ignoreFields`    | `string[]`              | `[]`                         | 上报忽略字段                                |
-| `impressionScale` | `number`                | `0`                          | 曝光比例（小数）                            |
+| `impressionScale` | `number`                | `0`                          | 曝光比例（小数，推荐使用 `impressionTracking`） |
+| `impressionTracking` | `object`             | `{}`                         | 半自动曝光全局配置（比例、停留时长、检查间隔） |
 | `originalSource`  | `boolean`               | `true`                       | 访问事件是否使用原始进入数据                |
 | `packageName`     | `string`                | `-`                          | 指定打通的移动端包名                        |
 | `platform`        | `取值见表`              | `Web`                        | 平台类型                                    |
@@ -190,13 +191,39 @@ gdp('init', accountId, datasourceId, {
 **取值范围：0 ~ 1 之间的任意小数；默认 0。**
 
 ```js
-gdp('init', accountId, dataSourceId, appId, {
+gdp('init', accountId, dataSourceId, {
   impressionScale: 0.5, // 元素一半的面积出现在屏幕可见范围中才触发曝光事件
   ...其他配置项,
 });
 ```
 
-**<font color="#FC5F3A">注意：</font>SDK、插件版本 >= 4.2.3 支持。**
+**<font color="#FC5F3A">注意：</font>SDK、插件版本 >= 4.2.3 支持；>= 4.4.3 版本推荐使用 `impressionTracking.impressionScale` 或插件 `options` 配置，旧根级 `impressionScale` 继续兼容。**
+
+### impressionTracking
+
+半自动曝光插件的全局配置项，用于统一配置可见面积比例、连续停留时长和常规检查间隔。使用该配置项时，应当**确保已集成全量 SDK 或已注册半自动埋点浏览插件**。[参考文档](/docs/webjs/plugins/impressionTracking)
+
+| **子字段**        | **参数类型** | **默认值** | **说明**                                                 |
+| ----------------- | ------------ | ---------- | -------------------------------------------------------- |
+| `impressionScale` | `number`     | `0`        | 可见面积比例，取值范围 `0 ~ 1`                           |
+| `stayDuration`    | `number`     | `0`        | 最小连续可见停留时长（单位：秒，>= 0）                   |
+| `checkInterval`   | `number`     | `0.5`      | 常规检查间隔（单位：秒，>= 0；`0` 表示按渲染帧检查）     |
+
+```js
+gdp('init', accountId, dataSourceId, {
+  impressionTracking: {
+    impressionScale: 0.5, // 元素至少 50% 可见
+    stayDuration: 1, // 连续可见满 1 秒后上报
+    checkInterval: 0.5, // 常规检查间隔 0.5 秒
+  },
+  ...其他配置项,
+});
+```
+
+**<font color="#FC5F3A">注意：</font>**<br/>
+**1、SDK、插件版本 >= 4.4.3 支持。**<br/>
+**2、逐字段优先级为：插件 `options` > `init.impressionTracking` > 旧根级 `impressionScale` > 默认值。**<br/>
+**3、使用多实例能力时，仅主实例设值生效，子实例与主实例保持一致。**
 
 ### originalSource
 

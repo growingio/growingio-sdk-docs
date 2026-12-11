@@ -16,7 +16,8 @@ title: 初始化配置
 | `followShare`     | `boolean`    | `true`                       | 是否跟踪分享数据                                    |
 | `forceLogin`      | `boolean`    | `false`                      | 是否开启强制登录模式                                |
 | `ignoreFields`    | `string[]`   | `[]`                         | 上报忽略字段                                        |
-| `impressionScale` | `number`     | `0`                          | 曝光比例（小数）                                    |
+| `impressionScale` | `number`     | `0`                          | 曝光比例（小数，推荐使用 `impressionTracking`）     |
+| `impressionTracking` | `object`  | `{}`                         | 半自动曝光全局配置（比例、停留时长）                |
 | `keepAlive`       | `number`     | `5`                          | 后台保活时长（分钟）                                |
 | `mpvue`           | `any`        | `-`                          | 使用 mpvue 开发时传入的 mpvue 实例（v4.6.0 新增）  |
 | `requestTimeout`  | `number`     | `5000`                       | 上报请求超时时长（毫秒）                            |
@@ -176,7 +177,31 @@ gdp('init', accountId, dataSourceId, appId, {
 });
 ```
 
-**<font color="#FC5F3A">注意：</font>SDK、插件版本 >= 4.3.1 支持。**
+**<font color="#FC5F3A">注意：</font>SDK、插件版本 >= 4.3.1 支持；>= 4.6.2 版本推荐使用 `impressionTracking.impressionScale` 或插件 `options` 配置，旧根级 `impressionScale` 继续兼容。**
+
+### impressionTracking
+
+半自动曝光插件的全局配置项，用于统一配置可见面积比例与连续停留时长。使用该配置项时，应当**确保已集成半自动埋点浏览插件**。[参考文档](/docs/miniprogram/plugins/impressionTracking)
+
+| **子字段**        | **参数类型** | **默认值** | **说明**                               |
+| ----------------- | ------------ | ---------- | -------------------------------------- |
+| `impressionScale` | `number`     | `0`        | 可见面积比例，取值范围 `0 ~ 1`         |
+| `stayDuration`    | `number`     | `0`        | 最小连续可见停留时长（单位：秒，>= 0） |
+
+```js
+gdp('init', accountId, dataSourceId, appId, {
+  impressionTracking: {
+    impressionScale: 0.5, // 元素至少 50% 可见
+    stayDuration: 1, // 连续可见满 1 秒后上报
+  },
+  ...其他配置项,
+});
+```
+
+**<font color="#FC5F3A">注意：</font>**<br/>
+**1、SDK、插件版本 >= 4.6.2 支持。**<br/>
+**2、逐字段优先级为：插件 `options` > `init.impressionTracking` > 旧根级 `impressionScale` > 默认值。**<br/>
+**3、暂不支持通过 `setOption` 动态修改，多实例场景下全局生效。**
 
 ### keepAlive
 

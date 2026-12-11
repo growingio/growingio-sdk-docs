@@ -5,6 +5,15 @@ sidebar_position: 0
 
 SDK 历史版本下载地址：[https://github.com/growingio/growingio-sdk-webjs-autotracker/releases](https://github.com/growingio/growingio-sdk-webjs-autotracker/releases)
 
+### V4.4.3 - 2026/12/10
+
+- 🐞 修复开启强制登录（`forceLogin`）期间，仍可能触发 A/B 实验分流请求的问题。
+- 🐞 修复关闭数据采集期间曝光仍继续计时或误消耗 `once` 去重记录，以及动态页面属性读取可能产生引用副作用的问题。
+- 🌟 优化半自动曝光插件的检测性能与可见性判断逻辑，对齐移动端连续停留时长与重报模型。
+- 🌟 优化重复初始化去重、会话刷新时页面上下文读取时机，以及关闭数据采集（`dataCollect`）时的积压队列与计时器清理逻辑。
+- 🎉 新增曝光全局配置项 `impressionTracking` 及插件 `options` 配置，支持设置可见面积比例、连续停留时长和检查间隔。
+- 🎉 新增 `init` 方法的初始化完成回调参数 `callback`。
+
 ### V4.4.2 - 2026/10/19
 
 - 🐞 修复 A/B 实验切换账号后可能读取到上一账号实验结果的问题。
