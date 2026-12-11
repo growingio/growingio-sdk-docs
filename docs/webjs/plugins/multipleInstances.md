@@ -132,7 +132,7 @@ gdp('g3.init', 'xx3','xx3', { ... });
 
 ### 1、初始化配置项
 
- `cookieDomain`、`debug`、`forceLogin`、`hashtag`、`originalSource`、`performance` 和 `storageType` 配置项**仅主实例设值生效**，即子实例的表现与主实例相同。因此您无法为子实例单独设置这些配置项
+`cookieDomain`、`debug`、`forceLogin`、`hashtag`、`impressionScale`、`impressionTracking`、`originalSource`、`performance` 和 `storageType` 配置项**仅主实例设值生效**，即子实例的表现与主实例相同。因此您无法为子实例单独设置这些配置项
 
 除了以上几个初始化配置项子实例无法使用以外，其他初始化配置项均可单独为子实例进行配置。
 

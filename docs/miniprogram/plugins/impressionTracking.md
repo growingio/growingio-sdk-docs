@@ -9,9 +9,11 @@ title: 半自动埋点浏览
 
 ### 曝光逻辑
 
-**always：**只要从**屏幕不可见区域到可见区域**即可计为一次曝光并上报。(默认值)
+**always：**元素进入屏幕可见区域并满足可见比例与连续停留时长（`stayDuration`）条件后上报一次；离开可视区后再次进入、切换页面或 App 切后台再回到前台时可重新上报。(默认值)
 
-**once：**从**屏幕不可见区域到可见区域**曝光只上报一次。
+**once：**满足曝光条件后，按唯一节点 `id` 在插件生命周期内跨页仅上报一次。
+
+关闭所有实例的数据采集（`dataCollect: false`）时，插件会暂停观察器并取消停留计时，且不消耗 `once` 去重记录。
 
 ## 兼容性
 
@@ -26,7 +28,7 @@ title: 半自动埋点浏览
 #### 下载集成引入
 
 - 下载插件包并复制至项目中：
-  **<font size="3">[https://assets.giocdn.com/sdk/minip/4.6.1/plugins/gioImpressionTracking.js](https://assets.giocdn.com/sdk/minip/4.6.1/plugins/gioImpressionTracking.js)</font>**<br/>
+  **<font size="3">[https://assets.giocdn.com/sdk/minip/4.6.2/plugins/gioImpressionTracking.js](https://assets.giocdn.com/sdk/minip/4.6.2/plugins/gioImpressionTracking.js)</font>**<br/>
   **<font size="2">(如果您点击链接在浏览器中直接打开了文件并不是下载文件，请尝试右键点击链接，选择 `链接存储为...` 即可正常触发下载)</font>**
 
 ```js
@@ -43,6 +45,8 @@ import gioImpressionTracking from 'gio-miniprogram-sdk/plugins/gioImpressionTrac
 
 ```js
 gdp('registerPlugins', [gioImpressionTracking]);
+// 如需在插件注册时覆盖曝光配置（>= 4.6.2 支持）：
+// gdp('registerPlugins', [{ ...gioImpressionTracking, options: { impressionScale: 0.5, stayDuration: 1 } }]);
 gdp('init', xxxx);
 ```
 
@@ -101,6 +105,8 @@ gdp('track', 'imp_picture_var', { type: 'hjh', name: 'yue' });
   监听的元素，必须有内容或额外样式来让节点有实际大小
 </view>
 ```
+
+**4、** **`>= 4.6.2` 版本**推荐为同作用域下的曝光节点设置唯一 `id` 或 `data-gio-imp-key`，以启用稳定节点的轮次去重与 `stayDuration` 停留计时；未设置唯一标识的匿名节点在 `stayDuration > 0` 时无法计时会被跳过。如需将曝光事件复制到其他实例，可通过 `data-gio-imp-sendto="g1,g2"` 指定目标实例。
 
 ## 在自定义组件中使用曝光事件
 
@@ -169,13 +175,23 @@ Component({
 });
 ```
 
-## 设置曝光比例
+## 曝光配置（比例与停留时长）
 
-曝光比例是指当一个需要曝光的元素出现在屏幕可见范围的部分占据自身尺寸的比例。值为 0 表示只要出现（哪怕只有一条边）即产生曝光事件，若设为 1 则表示需要整个元素完整地出现在屏幕可见范围才产生曝光事件。
+您可以在 `init` 的 `impressionTracking` 或注册插件时的 `options` 中配置以下参数（[参考文档](/docs/miniprogram/initSettings#impressiontracking)）：
 
-设置曝光比例需要您在SDK初始化时配置完成。[参考文档](/docs/miniprogram/initSettings#impressionscale)
+- **`impressionScale`**：可见面积比例，取值 `0 ~ 1`，默认 `0`（出现正面积即可见；`1` 表示需完整可见）。
+- **`stayDuration`**：最小连续可见停留时长，单位秒，默认 `0`。
 
-**<font color="#FC5F3A">注意：</font>SDK、插件版本 >= 4.3.1 支持。**
+```js
+gdp('init', accountId, dataSourceId, appId, {
+  impressionTracking: {
+    impressionScale: 0.5,
+    stayDuration: 1,
+  },
+});
+```
+
+**<font color="#FC5F3A">注意：</font>`impressionTracking` 及 `stayDuration` 需 SDK 与插件版本 >= 4.6.2 支持；旧版根级 `impressionScale`（>= 4.3.1）继续兼容，逐字段优先级为插件 `options` > `init.impressionTracking` > 旧根级 `impressionScale` > 默认值。**
 
 ## 注意
 

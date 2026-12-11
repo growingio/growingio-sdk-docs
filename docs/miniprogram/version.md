@@ -5,6 +5,16 @@ title: 版本记录
 
 SDK 历史版本下载地址：[https://github.com/growingio/growingio-sdk-miniprogram-autotracker/releases](https://github.com/growingio/growingio-sdk-miniprogram-autotracker/releases)
 
+### V4.6.2 - 2026/12/11
+
+- 🐞 修复开启强制登录（`forceLogin`）期间，仍可能触发 A/B 实验分流请求的问题。
+- 🐞 修复关闭数据采集（`dataCollect`）时未清空积压队列，以及异步分享回调中页面上下文丢失的问题。
+- 🐞 修复匿名曝光节点存在隐藏或零尺寸候选元素时的误报，以及微信模拟器返回空节点尺寸时的兼容问题。
+- 🌟 优化页面来源（`referralPage`）追踪与多实例事件复制逻辑，提升切页、异步元数据释放及页内事件来源的准确性。
+- 🌟 优化插件卸载清理、组件卸载释放曝光监听资源，以及 Taro 3 曝光节点查找逻辑。
+- 🎉 新增曝光全局配置项 `impressionTracking` 及插件 `options` 配置，支持设置可见面积比例和连续停留时长。
+- 🎉 新增模块化曝光引擎，对齐移动端模型，支持停留时长计时、稳定节点去重、全局 `once` 跨页去重及前后台轮次重置。
+
 ### V4.6.1 - 2026/10/16
 
 - 🐞 修复 Taro 3 部分函数页面浏览事件漏采，以及应用回到前台时误采页面浏览事件的问题。

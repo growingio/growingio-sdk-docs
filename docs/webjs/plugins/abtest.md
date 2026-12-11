@@ -63,4 +63,6 @@ gdp('getABTest', 实验层Id, (result: any) => {
 
 ## 注意
 
-当您的web页面作为移动端内嵌页/小程序内嵌页且打通时，A/B测试插件会使用移动端/小程序的`dataSourceId`去获取数据。
+1、当您的web页面作为移动端内嵌页/小程序内嵌页且打通时，A/B测试插件会使用移动端/小程序的`dataSourceId`去获取数据。
+
+2、开启强制登录（`forceLogin: true`）期间，设备身份尚未确定，在调用 `identify` 之前调用 `getABTest` 不会发起分流请求（直接返回空对象 `{}`）；运行中开启 `forceLogin` 会取消所有实例的在途分流请求（`>= 4.4.3`）。

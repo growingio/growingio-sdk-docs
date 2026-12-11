@@ -126,7 +126,7 @@ values={[
 
 #### 其他注意事项
 
-**1）** `init`初始化方法其他配置项请见[参考文档](/docs/webjs/initSettings)。
+**1）** `init`初始化方法其他配置项请见[参考文档](/docs/webjs/initSettings)。`>= 4.4.3` 版本支持在 `init` 末尾传入可选回调函数 `callback`（如 `gdp('init', accountId, dataSourceId, options, callback)` 或 `gdp('init', accountId, dataSourceId, callback)`），在配置初始化完成后同步执行。
 
 **2）** SDK默认使用`es5`语法版本进行打包，直接支持 **IE11** 等不兼容 es6 的旧版浏览器。
 
@@ -215,7 +215,7 @@ gdp('init', 'your accountId', 'your dataSourceId', {
 
 #### 其他注意事项
 
-**1）** `init`初始化方法其他配置项请见[参考文档](/docs/webjs/initSettings)。
+**1）** `init`初始化方法其他配置项请见[参考文档](/docs/webjs/initSettings)。`>= 4.4.3` 版本支持在 `init` 末尾传入可选回调函数 `callback`（如 `gdp('init', accountId, dataSourceId, options, callback)` 或 `gdp('init', accountId, dataSourceId, callback)`），在配置初始化完成后同步执行。
 
 **2）** SDK **默认使用 esm** 格式进行打包，若您的站点需要使用 umd 格式的 SDK，请修改为`gio-webjs-sdk/gdp.umd.js`（`gio-webjs-sdk/gdp-full.umd.js`）即可引用 umd 格式的 SDK。
 

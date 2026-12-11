@@ -14,7 +14,7 @@ title: A/B测试
 #### 下载集成引入
 
 - 下载插件并复制至项目中：
-  **<font size="3">[https://assets.giocdn.com/sdk/minip/4.6.1/plugins/gioABTest.js](https://assets.giocdn.com/sdk/minip/4.6.1/plugins/gioABTest.js)</font>**<br/>
+  **<font size="3">[https://assets.giocdn.com/sdk/minip/4.6.2/plugins/gioABTest.js](https://assets.giocdn.com/sdk/minip/4.6.2/plugins/gioABTest.js)</font>**<br/>
   **<font size="2">(如果您点击链接在浏览器中直接打开了文件并不是下载文件，请尝试右键点击链接，选择 `链接存储为...` 即可正常触发下载)</font>**
 
 ```js
@@ -58,3 +58,7 @@ gdp('getABTest', 实验层Id, (result: any) => {
   <ImageLoader path="img/common/get_abtesting_layer_id" />
 
 </details>
+
+## 注意
+
+开启强制登录（`forceLogin: true`）期间，设备身份尚未确定，在调用 `identify` 之前调用 `getABTest` 不会发起分流请求（直接返回空对象 `{}`）；运行中开启 `forceLogin` 会取消所有实例的在途分流请求（`>= 4.6.2`）。
